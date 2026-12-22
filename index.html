@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Salon de Lux Chez Kadri</title>
+<meta name="theme-color" content="#3d2c1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+:root{
+  --bg:#f6f4f0; --card:#fff; --bg-soft:#faf8f5;
+  --primary:#3d2c1e; --primary-2:#5a3e2b;
+  --accent:#c9a86a; --accent-2:#e0c896; --accent-soft:#f5efe2;
+  --text:#1f1f1f; --text-2:#5a5a5a; --muted:#8a7a65;
+  --border:#eee9e0; --border-2:#e5dcc9;
+  --success:#16a34a; --danger:#dc2626; --danger-2:#b91c1c;
+  --info:#2563eb; --wa:#25d366; --wa-2:#128c7e;
+  --shadow-sm:0 2px 8px rgba(0,0,0,.06);
+  --shadow-md:0 4px 14px rgba(0,0,0,.08);
+  --shadow-lg:0 10px 30px rgba(0,0,0,.12);
+  --radius:16px; --radius-sm:12px; --radius-xs:8px;
+  --bg-img:none;
+  --safe-bottom:env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{color:var(--text);min-height:100vh;background:linear-gradient(180deg,var(--bg) 0%,#f0ece4 100%);font-size:15px;padding-bottom:calc(74px + var(--safe-bottom));background-image:var(--bg-img);background-size:cover;background-attachment:fixed;background-position:center}
+input,select,button{font-family:inherit;font-size:inherit}
+
+/* ═══ Header ═══ */
+.app-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.app-header .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.app-header .logo{width:38px;height:38px;border-radius:11px;flex-shrink:0;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;color:var(--accent);font-family:Georgia,serif;font-weight:700;font-size:18px;border:2px solid var(--accent)}
+.app-header .title{margin:0;font-size:15px;font-weight:700;color:var(--primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-header .subtitle{font-size:10.5px;color:var(--muted);margin-top:1px}
+
+.clock-badge{display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:var(--accent);padding:5px 10px;border-radius:20px;font-family:monospace;font-weight:700;font-size:12px;flex-shrink:0}
+
+.user-chip{display:flex;align-items:center;gap:6px;background:var(--accent);color:var(--primary);padding:4px 10px 4px 4px;border-radius:20px;cursor:pointer;font-size:11px;font-weight:700;max-width:120px;flex-shrink:0}
+.user-avatar{width:22px;height:22px;border-radius:50%;object-fit:cover;flex-shrink:0;background:var(--primary)}
+.user-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.menu-trigger{width:40px;height:40px;border-radius:11px;border:1px solid var(--border);background:var(--card);color:var(--primary);cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.menu-trigger:hover{background:var(--accent-soft)}
+
+/* ═══ القائمة المنسدلة ═══ */
+.dropdown-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:none;backdrop-filter:blur(2px)}
+.dropdown-overlay.show{display:block}
+.dropdown-menu{position:fixed;top:64px;left:12px;z-index:50;background:#fff;border-radius:14px;box-shadow:var(--shadow-lg);border:1px solid var(--border);padding:6px;min-width:250px;display:none;max-height:calc(100vh - 90px);overflow-y:auto}
+.dropdown-menu.show{display:block;animation:slideDown .18s ease}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+.dropdown-menu a{display:flex;align-items:center;gap:11px;padding:11px 13px;color:var(--text);text-decoration:none;border-radius:10px;font-size:14px;font-weight:500;cursor:pointer}
+.dropdown-menu a:hover{background:var(--accent-soft)}
+.dropdown-menu a .ico{width:30px;height:30px;border-radius:8px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.dropdown-menu .sep{height:1px;background:var(--border);margin:4px 0}
+.dropdown-menu .section-title{padding:6px 14px;font-size:11px;color:var(--muted);font-weight:700}
+
+/* ═══ تسجيل الدخول ═══ */
+.login-overlay{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
+.login-box{background:#fff;border-radius:18px;padding:26px 22px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.login-brand{margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.login-brand .crown{font-size:32px;display:block;margin-bottom:4px}
+.login-brand h1{font-family:Georgia,serif;font-size:20px;margin:4px 0;letter-spacing:3px;color:var(--primary)}
+.login-brand p{font-family:Georgia,serif;font-size:12px;color:var(--accent);font-style:italic;margin:0}
+.login-box h2{margin:0 0 6px;color:var(--primary);font-size:16px}
+.login-sub{color:var(--muted);font-size:12px;margin:0 0 16px}
+#g_id_signin{display:flex;justify-content:center;margin:8px 0}
+.login-divider{color:#999;font-size:11px;margin:12px 0;position:relative;text-align:center}
+.login-divider::before,.login-divider::after{content:"";position:absolute;top:50%;width:38%;height:1px;background:#ddd}
+.login-divider::before{left:0}.login-divider::after{right:0}
+.guest-login{text-align:right;margin-top:8px}
+.guest-login label{display:block;font-size:12px;margin-bottom:6px;color:var(--muted)}
+.guest-login input{width:100%;padding:11px;margin-bottom:10px;border-radius:8px;border:1px solid #ddd;font-size:14px;background:#fdfbf7}
+.skip-btn{background:transparent;border:0;color:#999;font-size:12px;margin-top:14px;cursor:pointer;text-decoration:underline}
+
+/* ═══ قائمة المستخدم ═══ */
+.user-menu{position:fixed;top:66px;left:10px;background:#fff;border-radius:12px;box-shadow:0 6px 30px rgba(0,0,0,.25);z-index:1000;min-width:240px;overflow:hidden;border:1px solid var(--border)}
+.user-menu-header{padding:12px 14px;background:#f9f6f0;border-bottom:1px solid #eee}
+.user-menu-header strong{display:block;font-size:13px;color:var(--primary)}
+.user-menu-header small{display:block;font-size:11px;color:#999}
+.user-menu button{display:block;width:100%;padding:11px 14px;border:0;background:#fff;text-align:right;cursor:pointer;font-size:13px;border-bottom:1px solid #f5f5f5;color:var(--primary)}
+.user-menu button:last-child{border-bottom:0;color:var(--danger)}
+
+.page{display:none;padding:12px;max-width:960px;margin:0 auto}
+.page.active{display:block;animation:pageIn .25s ease}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:var(--shadow-sm);border:1px solid var(--border)}
+.card-title{margin:0 0 14px;font-size:15px;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:8px}
+.card-title::before{content:'';width:4px;height:18px;border-radius:2px;background:var(--accent);display:block}
+
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.field{display:flex;flex-direction:column;gap:6px;flex:1;min-width:140px}
+.field label{font-size:12px;color:var(--text-2);font-weight:600}
+input,select{padding:11px 13px;border:1.5px solid var(--border-2);border-radius:var(--radius-sm);font-size:14px;background:var(--bg-soft);width:100%;min-height:44px;color:var(--text)}
+input:focus,select:focus{outline:0;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(201,168,106,.18)}
+
+button{font-weight:600;cursor:pointer;border:0;transition:.15s;white-space:nowrap}
+button:active{transform:scale(.97)}
+button.main{padding:0 16px;min-height:44px;border-radius:var(--radius-sm);background:var(--primary);color:#fff;font-size:14px}
+button.main.gold{background:var(--accent);color:var(--primary)}
+button.main.red{background:var(--danger);color:#fff}
+button.main.wa{background:var(--wa);color:#fff}
+
+button.pill{padding:6px 11px;border-radius:20px;font-size:12px;display:inline-flex;align-items:center;gap:5px;font-weight:600}
+button.pill.pdf{background:#fef2f2;color:var(--danger-2);border:1px solid #fecaca}
+button.pill.wa{background:#f0fdf4;color:var(--wa-2);border:1px solid #bbf7d0}
+button.pill.edit{background:#eff6ff;color:var(--info);border:1px solid #bfdbfe}
+button.pill.delete{background:#fef2f2;color:var(--danger-2);border:1px solid #fecaca}
+button.pill.print{background:#f5efe2;color:var(--primary);border:1px solid var(--border-2)}
+
+.list-item{display:flex;flex-direction:column;gap:10px;background:var(--bg-soft);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:10px;border:1px solid var(--border)}
+.list-item .top{display:flex;align-items:center;gap:10px}
+.list-item .num{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex-shrink:0}
+.list-item .info{flex:1;min-width:0}
+.list-item .name-text{font-weight:700;color:var(--primary);font-size:14px}
+.list-item .phone-text{font-size:11px;color:var(--muted);margin-top:2px;font-family:monospace}
+.list-item .actions{display:flex;gap:6px;flex-wrap:wrap}
+.list-item .wage-input{max-width:110px;padding:8px 10px;border-radius:var(--radius-xs);border:1px solid var(--border);background:#fff;font-size:13px}
+
+.badge{display:inline-block;background:var(--accent);color:var(--primary);padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:700}
+.pill.ok{background:#dcfce7;color:#166534}
+.pill.abs{background:#fee2e2;color:#991b1b}
+.pill.late{background:#fef3c7;color:#92400e}
+.pill.none{background:#f1f5f9;color:#64748b}
+.pill.rest{background:#dbeafe;color:#1e40af}
+.hint{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
+
+.table-scroll{overflow-x:auto;border-radius:var(--radius-sm);margin-top:8px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:760px}
+th,td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:center}
+th{background:var(--primary);color:#fff;font-weight:600;font-size:12px}
+th:first-child{border-top-right-radius:var(--radius-sm)}
+th:last-child{border-top-left-radius:var(--radius-sm)}
+tbody tr:hover{background:var(--accent-soft)}
+.total{font-weight:700;background:var(--accent-soft);color:var(--primary)}
+
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{flex:1;min-width:110px;background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px;text-align:center}
+.stat .k{display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+.stat .v{font-size:18px;font-weight:700;color:var(--primary)}
+
+.salon-hero{background:linear-gradient(rgba(61,44,30,.15),rgba(61,44,30,.35)),var(--bg-img) center/cover no-repeat,linear-gradient(135deg,#3d2c1e,#6b4a30);border-radius:var(--radius);height:120px;margin-bottom:14px;border:2px solid var(--accent);box-shadow:var(--shadow-md)}
+
+.preview{background:linear-gradient(135deg,#fffaf0,#f5efe2);border:2px dashed var(--accent);padding:12px;border-radius:var(--radius-sm);margin-top:10px;font-size:13px;color:var(--primary);display:flex;justify-content:space-around;flex-wrap:wrap;gap:10px}
+.preview strong{color:#8a6d3b;font-size:15px}
+
+.export-all{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1.5px solid #bbf7d0;border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.export-all .card-title{margin:0 0 12px;font-size:14px;color:#166534}
+.export-all .card-title::before{background:#16a34a}
+
+.danger-zone{background:linear-gradient(135deg,#fff5f5,#fef2f2);border:1.5px solid #fecaca;border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.danger-zone .card-title{margin:0 0 12px;font-size:14px;color:#991b1b}
+.danger-zone .card-title::before{background:var(--danger)}
+
+.export-bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;background:var(--bg-soft);padding:10px;border-radius:var(--radius-sm);border:1px solid var(--border)}
+.export-bar span{font-size:12px;color:var(--muted);font-weight:700}
+button.exp{padding:10px 14px;border-radius:var(--radius-sm);font-size:13px;background:var(--success);color:#fff;min-height:42px;display:inline-flex;align-items:center;gap:6px}
+button.exp.pdf{background:var(--danger)}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:25;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 8px calc(8px + var(--safe-bottom))}
+.bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;background:transparent;color:var(--muted);font-size:10px;font-weight:600;position:relative}
+.bottom-nav button .icon{font-size:19px}
+.bottom-nav button.active{color:var(--primary)}
+.bottom-nav button.active::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:3px;background:var(--accent);border-radius:0 0 3px 3px}
+
+.loading-overlay{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:9999;display:flex;align-items:center;justify-content:center}
+.loading-box{background:#fff;padding:24px 32px;border-radius:16px;box-shadow:var(--shadow-lg);text-align:center;min-width:200px}
+.loading-spinner{width:44px;height:44px;border:3px solid var(--accent-soft);border-top:3px solid var(--accent);border-radius:50%;animation:spin .9s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-text{color:var(--primary);font-weight:600;font-size:14px}
+
+@media print{
+  .app-header,.bottom-nav,.no-print,button{display:none!important}
+  body{background:#fff!important;padding:0!important}
+  .page{display:none!important}
+  .page.active{display:block!important;padding:0;max-width:none}
+  .card{box-shadow:none;border:1px solid #ddd;background:#fff}
+}
+html[dir="ltr"] .user-menu button{text-align:left}
+html[dir="ltr"] .guest-login{text-align:left}
+html[dir="ltr"] .dropdown-menu{left:auto;right:12px}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ شاشة الدخول ═══════════ -->
+<div id="loginOverlay" class="login-overlay" style="display:none">
+  <div class="login-box">
+    <div class="login-brand">
+      <span class="crown">👑</span>
+      <h1>SALON DE LUX</h1>
+      <p>— Chez Kadri —</p>
+    </div>
+    <h2 data-i18n="loginTitle">تسجيل الدخول</h2>
+    <p class="login-sub" data-i18n="loginSubtitle">سجّل دخولك بحساب Google</p>
+    <div id="g_id_signin"></div>
+    <div class="login-divider" data-i18n="orLabel">أو</div>
+    <div class="guest-login">
+      <label data-i18n="guestName">الاسم</label>
+      <input id="guestName" data-i18n-placeholder="guestPlaceholder" placeholder="مثال: كريم">
+      <button class="main gold" style="width:100%" data-i18n="continueAsGuest" onclick="continueAsGuest()">متابعة كزائر</button>
+    </div>
+    <button class="skip-btn" data-i18n="skipLogin" onclick="skipLogin()">تخطي</button>
+  </div>
+</div>
+
+<!-- ═══════════ قائمة المستخدم ═══════════ -->
+<div id="userMenu" class="user-menu" style="display:none">
+  <div class="user-menu-header">
+    <strong id="menuUserName">—</strong>
+    <small id="menuUserEmail">—</small>
+  </div>
+  <button data-i18n="logout" onclick="logout()">🚪 تسجيل الخروج</button>
+</div>
+
+<!-- ═══════════ القائمة الرئيسية ═══════════ -->
+<div class="dropdown-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+<div class="dropdown-menu" id="dropdownMenu">
+  <div class="section-title" data-i18n="menuGeneral">عام</div>
+  <a onclick="menuAction('lang')"><span class="ico">🌍</span><span id="langMenuLabel">Français</span></a>
+  <a onclick="menuAction('bg')"><span class="ico">🖼</span><span data-i18n="bg">الخلفية</span></a>
+  <a onclick="menuAction('login')"><span class="ico">🔐</span><span id="loginMenuLabel" data-i18n="login">تسجيل الدخول</span></a>
+  <div class="sep"></div>
+  <div class="section-title" data-i18n="menuData">البيانات</div>
+  <a onclick="menuAction('backup')"><span class="ico">💾</span><span data-i18n="backup">نسخة احتياطية</span></a>
+  <a onclick="menuAction('import')"><span class="ico">📥</span><span data-i18n="import">استيراد</span></a>
+  <div class="sep"></div>
+  <div class="section-title" data-i18n="menuInstall">التطبيق</div>
+  <a onclick="menuAction('install')"><span class="ico">📲</span><span data-i18n="install">تثبيت التطبيق</span></a>
+  <div class="sep"></div>
+  <div class="section-title" data-i18n="menuDanger">خطر</div>
+  <a onclick="menuAction('reset')" style="color:var(--danger)"><span class="ico">🗑</span><span data-i18n="resetAll">إعادة تعيين كاملة</span></a>
+</div>
+
+<input type="file" id="bgFileInput" accept="image/*" style="display:none" onchange="handleBgUpload(event)">
+<input type="file" id="importFileInput" accept="application/json" style="display:none" onchange="handleImport(event)">
+
+<!-- ═══════════ Header ═══════════ -->
+<header class="app-header no-print">
+  <div class="brand">
+    <div class="logo">K</div>
+    <div style="min-width:0;flex:1">
+      <h1 class="title">Salon Kadri</h1>
+      <div class="subtitle" data-i18n="appSubtitle">نظام إدارة العمال والمسوقات</div>
+    </div>
+  </div>
+  <div class="clock-badge">⏰ <span id="liveClock">--:--:--</span></div>
+  <div id="userChip" class="user-chip" onclick="toggleUserMenu()" style="display:none"></div>
+  <button class="menu-trigger" onclick="toggleMenu()">☰</button>
+</header>
+
+<!-- ═══════════════ صفحة العمال ═══════════════ -->
+<section id="page-workers" class="page active">
+  <div class="card">
+    <h2 class="card-title" data-i18n="manageWorkers">إدارة العمال والأجور</h2>
+    <div class="row" style="margin-bottom:14px">
+      <div class="field"><label data-i18n="workerName">اسم العامل</label><input id="newWorkerName"></div>
+      <div class="field" style="max-width:140px"><label data-i18n="workerWageLabel">ثمن اليوم (دج)</label><input type="number" id="newWorkerWage" min="0" value="2000"></div>
+      <div class="field" style="max-width:170px"><label data-i18n="workerPhone">رقم الواتساب</label><input id="newWorkerPhone" type="tel" dir="ltr" placeholder="0555123456"></div>
+      <button class="main" data-i18n="addBtn" onclick="addWorker()">+ إضافة</button>
+    </div>
+    <div id="workersList"></div>
+    <div class="hint"><span data-i18n="workersCountLabel">عدد العمال:</span> <span class="badge" id="workerCount">0</span></div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title" data-i18n="logWork">تسجيل يوم عمل</h2>
+    <div class="row">
+      <div class="field"><label data-i18n="month">الشهر</label><input type="month" id="attMonth" onchange="renderWorkersPage()"></div>
+      <div class="field"><label data-i18n="worker">العامل</label><select id="workerSelect" onchange="updateDayPreview()"></select></div>
+      <div class="field"><label data-i18n="day">اليوم</label><input type="date" id="attDate" onchange="updateDayPreview()"></div>
+      <div class="field"><label data-i18n="entryTime">وقت الدخول</label><input type="time" id="attEntry" value="08:00" oninput="updateDayPreview()"></div>
+      <div class="field"><label data-i18n="exitTime">وقت الخروج</label><input type="time" id="attExit" value="16:00" oninput="updateDayPreview()"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="main gold" onclick="useNowEntry()" data-i18n="nowEntry">الآن دخول</button>
+      <button class="main red" onclick="useNowExit()" data-i18n="nowExit">الآن خروج</button>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="main gold" data-i18n="registerWork" onclick="addRecord('worked')">✅ تسجيل عمل</button>
+      <button class="main red" data-i18n="registerAbsent" onclick="addRecord('absent')">🚫 لم يعمل</button>
+    </div>
+    <div class="hint" data-i18n="workHoursHint">⏰ الدوام: 08:00 → 12:30 + 13:00 → 16:00 = 7س 30د. الجمعة راحة.</div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title" data-i18n="dailyCalc">🧮 حساب أجر اليوم</h2>
+    <div class="stats">
+      <div class="stat"><span class="k" data-i18n="worker">العامل</span><span class="v" style="font-size:14px" id="dpWorker">—</span></div>
+      <div class="stat"><span class="k" data-i18n="dailyWage">ثمن اليوم</span><span class="v" style="font-size:14px" id="dpDaily">0</span></div>
+      <div class="stat"><span class="k" data-i18n="lateLabel">التأخر</span><span class="v" style="font-size:14px" id="dpLate">0</span></div>
+      <div class="stat"><span class="k" data-i18n="hoursLabel">الساعات</span><span class="v" style="font-size:14px" id="dpHours">0</span></div>
+      <div class="stat"><span class="k" data-i18n="deduction">الخصم</span><span class="v" style="font-size:14px" id="dpDeduct">0</span></div>
+      <div class="stat"><span class="k" data-i18n="dailyWageCalc">أجر اليوم</span><span class="v" id="dpWage">0</span></div>
+    </div>
+    <div class="hint" id="dpNote" data-i18n="previewHint">اختر العامل ووقت الدخول والخروج.</div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title" data-i18n="monthlySummary">ملخص الشهر والأجور</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th data-i18n="worker">العامل</th><th data-i18n="workDays">أيام العمل</th>
+          <th data-i18n="absentDays">أيام الغياب</th><th data-i18n="lateLabel">التأخر</th>
+          <th data-i18n="totalHours">مجموع الساعات</th><th data-i18n="monthlySalary">الأجر الشهري</th>
+          <th data-i18n="payslip">الكشف</th>
+        </tr></thead>
+        <tbody id="workerSummary"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title" data-i18n="monthLog">سجل الشهر</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th data-i18n="day">اليوم</th><th data-i18n="worker">العامل</th><th data-i18n="status">الحالة</th>
+          <th data-i18n="entry">الدخول</th><th data-i18n="exit">الخروج</th>
+          <th data-i18n="lateLabel">التأخر</th><th data-i18n="hoursLabel">الساعات</th>
+          <th data-i18n="salary">الأجر</th><th data-i18n="delete">حذف</th>
+        </tr></thead>
+        <tbody id="attendanceList"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="danger-zone no-print">
+    <h2 class="card-title" data-i18n="clearWorkshop">🗑 مسح حساب الورشة</h2>
+    <div class="row">
+      <button class="main red" data-i18n="clearMonthAttendance" onclick="clearMonthAttendance()">مسح حضور الشهر</button>
+      <button class="main red" data-i18n="clearAllAttendance" onclick="clearAllAttendance()">مسح كل الحضور</button>
+    </div>
+    <div class="hint" data-i18n="clearHint">🔑 لا يمكن التراجع.</div>
+  </div>
+</section>
+
+<!-- ═══════════════ صفحة الكشوف ═══════════════ -->
+<section id="page-payslips" class="page">
+  <div class="card">
+    <h2 class="card-title">📄 كشوف رواتب العمال</h2>
+    <div class="row">
+      <div class="field"><label data-i18n="chooseMonth">اختر الشهر</label><input type="month" id="payslipMonth" onchange="renderPayslipsPage()"></div>
+    </div>
+    <div class="stats" style="margin-top:14px">
+      <div class="stat"><span class="k">عدد العمال</span><span class="v" id="psTotalWorkers">0</span></div>
+      <div class="stat"><span class="k">المجموع الكلي (دج)</span><span class="v" id="psTotalSalary">0</span></div>
+    </div>
+  </div>
+  <div class="export-all no-print">
+    <h2 class="card-title">📥 تحميل / طباعة / إرسال</h2>
+    <div class="row">
+      <button class="main" onclick="downloadAllPayslipsZIP()">📥 تحميل ZIP</button>
+      <button class="main gold" onclick="printAllPayslips()">🖨 طباعة الكل</button>
+      <button class="main wa" onclick="showPayslipWhatsAppModal()">📱 واتساب للجميع</button>
+    </div>
+  </div>
+  <div class="card">
+    <h2 class="card-title">قائمة الكشوف</h2>
+    <div id="payslipsList"></div>
+  </div>
+</section>
+
+<!-- ═══════════════ صفحة المسوقات ═══════════════ -->
+<section id="page-marketers" class="page">
+  <div class="salon-hero"></div>
+  <div class="card">
+    <h2 class="card-title" data-i18n="manageMarketers">إدارة المسوقات</h2>
+    <div class="row" style="margin-bottom:12px">
+      <div class="field"><label data-i18n="marketerName">اسم المسوقة</label><input id="marketerName"></div>
+      <div class="field"><label data-i18n="marketerPhone">رقم الواتساب</label><input id="marketerPhone" type="tel" dir="ltr" placeholder="0555123456"></div>
+      <button class="main" data-i18n="addMarketer" onclick="addMarketer()">+ إضافة</button>
+    </div>
+    <div id="marketersList"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title" data-i18n="newOrder">إضافة طلبية جديدة</h2>
+    <div class="row">
+      <div class="field"><label data-i18n="marketer">المسوقة</label><select id="orderMarketer"></select></div>
+      <div class="field"><label data-i18n="product">المنتج / الخدمة</label><input id="orderItem"></div>
+      <div class="field"><label data-i18n="quantity">الكمية</label><input type="number" id="orderQty" min="1" value="1" oninput="updateOrderPreview()"></div>
+      <div class="field"><label data-i18n="unitPrice">سعر الوحدة (دج)</label><input type="number" id="orderPrice" min="0" value="0" oninput="updateOrderPreview()"></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div class="field"><label data-i18n="marketerShareFixed">💰 نصيب المسوقة (دج ثابت)</label><input type="number" id="orderShare" min="0" value="0" oninput="updateOrderPreview()"></div>
+      <div class="field"><label data-i18n="customer">اسم الزبون</label><input id="orderCustomer"></div>
+      <div class="field"><label data-i18n="wilaya">الولاية</label><select id="orderWilaya" onchange="fillBaladiyas()"></select></div>
+      <div class="field"><label data-i18n="baladiya">البلدية</label><select id="orderBaladiya"></select></div>
+      <button class="main gold" data-i18n="addOrder" onclick="addOrder()">إضافة</button>
+    </div>
+    <div class="preview" id="orderPreview"></div>
+  </div>
+
+  <div class="export-all no-print">
+    <h2 class="card-title">📥 تصدير كل التقارير</h2>
+    <div class="row">
+      <button class="main" onclick="downloadAllMarketerPDFs()">📥 تحميل ZIP</button>
+      <button class="main gold" onclick="printAllMarketerReports()">🖨 طباعة الكل</button>
+      <button class="main wa" onclick="showMarketerWhatsAppModal()">📱 واتساب للجميع</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ صفحة الطلبيات ═══════════════ -->
+<section id="page-orders" class="page">
+  <div class="card">
+    <h2 class="card-title">📦 طلبيات الشهر</h2>
+    <div class="row">
+      <div class="field"><label data-i18n="chooseMonth">اختر الشهر</label><input type="month" id="orderMonth" onchange="renderOrders()"></div>
+    </div>
+    <div class="export-bar no-print">
+      <span>تصدير:</span>
+      <button class="exp" onclick="exportOrdersExcel()">📊 CSV</button>
+      <button class="exp pdf" onclick="exportOrdersPDF()">📄 PDF</button>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th>التاريخ</th><th>المسوقة</th><th>الطلبية</th><th>الكمية</th>
+          <th>سعر الوحدة</th><th>المجموع</th><th>نصيب المسوقة</th>
+          <th>الزبون</th><th>الولاية</th><th>البلدية</th><th>حذف</th>
+        </tr></thead>
+        <tbody id="ordersList"></tbody>
+        <tfoot id="ordersTotals"></tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ صفحة الورشة ═══════════════ -->
+<section id="page-workshop" class="page">
+  <div class="card">
+    <h2 class="card-title">🏭 إحصائيات الورشة</h2>
+    <div class="stats">
+      <div class="stat"><span class="k">عدد الطلبيات</span><span class="v" id="wsTotalOrders">0</span></div>
+      <div class="stat"><span class="k">طلبيات الشهر</span><span class="v" id="wsMonthOrders">0</span></div>
+      <div class="stat"><span class="k">الكمية الإجمالية</span><span class="v" id="wsTotalQty">0</span></div>
+      <div class="stat"><span class="k">القيمة (دج)</span><span class="v" id="wsTotalValue">0</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 class="card-title">حسب الشهر</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>الشهر</th><th>عدد الطلبيات</th><th>الكمية</th><th>المجموع</th></tr></thead>
+      <tbody id="wsByMonth"></tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <h2 class="card-title">حسب المسوقة</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>المسوقة</th><th>عدد الطلبيات</th><th>الكمية</th><th>المجموع</th></tr></thead>
+      <tbody id="wsByMarketer"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<!-- ═══════════════ صفحة المعاينة ═══════════════ -->
+<section id="page-preview" class="page">
+  <div class="card no-print">
+    <div class="row">
+      <button class="main" onclick="showPage('payslips')">← رجوع</button>
+      <button class="main gold" onclick="downloadCurrentPreviewPDF()">📥 PDF</button>
+      <button class="main wa" onclick="shareCurrentPreviewWhatsApp()">📱 واتساب</button>
+      <button class="main" onclick="printCurrentPreview()">🖨 طباعة</button>
+    </div>
+  </div>
+  <div id="previewContainer"></div>
+</section>
+
+<nav class="bottom-nav no-print">
+  <button class="active" onclick="showPage('workers',this)"><span class="icon">👷</span><span>العمال</span></button>
+  <button onclick="showPage('payslips',this)"><span class="icon">📄</span><span>الكشوف</span></button>
+  <button onclick="showPage('marketers',this)"><span class="icon">💼</span><span>المسوقات</span></button>
+  <button onclick="showPage('orders',this)"><span class="icon">📦</span><span>الطلبيات</span></button>
+  <button onclick="showPage('workshop',this)"><span class="icon">🏭</span><span>الورشة</span></button>
+</nav>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   الإعدادات
+   ═══════════════════════════════════════════════════════ */
+const GOOGLE_CLIENT_ID = "YOUR_CLIENT_ID.apps.googleusercontent.com";
+const WORK_START="08:00", MORNING_END="12:30", AFTERNOON_START="13:00", WORK_END="16:00", HOURS_PER_DAY=7.5;
+
+/* ═══ 58 ولاية + بلدياتها ═══ */
+const WILAYAS = {
+  "أدرار": ["أدرار","رقان","أولف","تيميمون","زاوية كنتة","فنوغيل"],
+  "الشلف": ["الشلف","تنس","بوقادير","وادي الفضة","أولاد فارس","أبو الحسن"],
+  "الأغواط": ["الأغواط","أفلو","قصر الحيران","حاسي الرمل","عين ماضي"],
+  "أم البواقي": ["أم البواقي","عين البيضاء","عين مليلة","عين فكرون","مسكيانة"],
+  "باتنة": ["باتنة","بريكة","عين التوتة","مروانة","أريس"],
+  "بجاية": ["بجاية","أقبو","خراطة","سيدي عيش","تيشي"],
+  "بسكرة": ["بسكرة","طولقة","أولاد جلال","سيدي عقبة","زريبة الوادي"],
+  "بشار": ["بشار","القنادسة","تاغيت","بني عباس","العبادلة"],
+  "البليدة": ["البليدة","بوفاريك","الأربعاء","موزاية","أولاد يعيش"],
+  "البويرة": ["البويرة","سور الغزلان","الأخضرية","بئر غبالو","مشدالة"],
+  "تمنراست": ["تمنراست","أبلسة","إن غار","إدلس"],
+  "تبسة": ["تبسة","بئر العاتر","الشريعة","مرسط","ونزة"],
+  "تلمسان": ["تلمسان","مغنية","الرمشي","سبدو","شتوان"],
+  "تيارت": ["تيارت","السوقر","فرندة","مهدية","عين الذهب"],
+  "تيزي وزو": ["تيزي وزو","عزازقة","ذراع بن خدة","تيقزيرت","بوغني"],
+  "الجزائر": ["الجزائر الوسطى","باب الزوار","بئر مراد رايس","الدار البيضاء","حسين داي","الشراقة","الرويبة"],
+  "الجلفة": ["الجلفة","عين وسارة","مسعد","حاسي بحبح","الشارف"],
+  "جيجل": ["جيجل","الطاهير","زيامة منصورية","العنصر","الميلية"],
+  "سطيف": ["سطيف","العلمة","عين ولمان","بوقاعة","عين أزال"],
+  "سعيدة": ["سعيدة","عين الحجر","يوب","الحساسنة"],
+  "سكيكدة": ["سكيكدة","عزابة","القل","تمالوس","الحروش"],
+  "سيدي بلعباس": ["سيدي بلعباس","سفيزف","بن باديس","تلاغ","مرحوم"],
+  "عنابة": ["عنابة","البوني","الحجار","سرايدي","عين الباردة"],
+  "قالمة": ["قالمة","وادي الزناتي","حمام النبائل","بوشقوف","عين مخلوف"],
+  "قسنطينة": ["قسنطينة","الخروب","عين سمارة","ديدوش مراد","زيغود يوسف"],
+  "المدية": ["المدية","البرواقية","قصر البخاري","عزيز","تابلاط"],
+  "مستغانم": ["مستغانم","عين تادلس","سيدي علي","ماسرة","حاسي مماش"],
+  "المسيلة": ["المسيلة","بوسعادة","عين الملح","حمام الضلعة","مقرة"],
+  "معسكر": ["معسكر","سيق","محمدية","تيغنيف","غريس"],
+  "ورقلة": ["ورقلة","حاسي مسعود","الرويسات","انقوسة","البرمة"],
+  "وهران": ["وهران","بئر الجير","السانية","عين الترك","أرزيو"],
+  "البيض": ["البيض","بوقطب","الأبيض سيدي الشيخ","الشلالة"],
+  "إليزي": ["إليزي","عين أمناس","برج عمر إدريس","دبداب"],
+  "برج بوعريريج": ["برج بوعريريج","رأس الوادي","المنصورة","برج الغدير","الحمادية"],
+  "بومرداس": ["بومرداس","برج منايل","بودواو","الثنية","خميس الخشنة"],
+  "الطارف": ["الطارف","القالة","الذرعان","بوثلجة","بن مهيدي"],
+  "تندوف": ["تندوف","أم العسل"],
+  "تيسمسيلت": ["تيسمسيلت","ثنية الأحد","برج بونعامة","خميستي"],
+  "الوادي": ["الوادي","الرباح","قمار","الدبيلة","حاسي خليفة"],
+  "خنشلة": ["خنشلة","قايس","ششار","بابار","الحامة"],
+  "سوق أهراس": ["سوق أهراس","سدراتة","الحدادة","مداوروش","تاورة"],
+  "تيبازة": ["تيبازة","حجوط","شرشال","القليعة","فوكة"],
+  "ميلة": ["ميلة","فرجيوة","شلغوم العيد","تاجنانت","وادي العثمانية"],
+  "عين الدفلى": ["عين الدفلى","خميس مليانة","مليانة","العطاف","جندل"],
+  "النعامة": ["النعامة","مشرية","عين الصفراء","صفيصيفة"],
+  "عين تموشنت": ["عين تموشنت","حمام بوحجر","بني صاف","المالح"],
+  "غرداية": ["غرداية","متليلي","بريان","القرارة","زلفانة"],
+  "غليزان": ["غليزان","وادي رهيو","مازونة","عمي موسى","زمورة"],
+  "تيميمون": ["تيميمون","أولاد سعيد","شروين"],
+  "برج باجي مختار": ["برج باجي مختار","تيمياوين"],
+  "أولاد جلال": ["أولاد جلال","الشعيبة","سيدي خالد","الدوسن"],
+  "بني عباس": ["بني عباس","كرزاز","إقلي","تامترت"],
+  "عين صالح": ["عين صالح","فقارة الزوى","إن غار"],
+  "عين قزام": ["عين قزام","تين زواتين"],
+  "تقرت": ["تقرت","تماسين","المقارين","الطيبات"],
+  "جانت": ["جانت","برج الحواس"],
+  "المغير": ["المغير","جامعة","سيدي عمران"],
+  "المنيعة": ["المنيعة","حاسي الفحل","حاسي القارة"]
+};
+
+/* ═══ الترجمة ═══ */
+const I18N = {
+  ar: {
+    appSubtitle:"نظام إدارة العمال والمسوقات",
+    manageWorkers:"إدارة العمال والأجور", workerName:"اسم العامل",
+    workerWageLabel:"ثمن اليوم (دج)", workerPhone:"رقم الواتساب",
+    addBtn:"+ إضافة", workersCountLabel:"عدد العمال:",
+    logWork:"تسجيل يوم عمل", month:"الشهر", worker:"العامل", day:"اليوم",
+    entryTime:"وقت الدخول", exitTime:"وقت الخروج", registerWork:"✅ تسجيل عمل",
+    registerAbsent:"🚫 لم يعمل", workHoursHint:"⏰ الدوام: 08:00 → 12:30 + 13:00 → 16:00 = 7س 30د. الجمعة راحة.",
+    dailyCalc:"🧮 حساب أجر اليوم", dailyWage:"ثمن اليوم", lateLabel:"التأخر",
+    hoursLabel:"الساعات", deduction:"الخصم", dailyWageCalc:"أجر اليوم",
+    previewHint:"اختر العامل ووقت الدخول والخروج.",
+    monthlySummary:"ملخص الشهر والأجور", workDays:"أيام العمل", absentDays:"أيام الغياب",
+    totalHours:"مجموع الساعات", monthlySalary:"الأجر الشهري", payslip:"الكشف",
+    monthLog:"سجل الشهر", status:"الحالة", entry:"الدخول", exit:"الخروج",
+    salary:"الأجر", delete:"حذف", chooseMonth:"اختر الشهر",
+    manageMarketers:"إدارة المسوقات", marketerName:"اسم المسوقة",
+    marketerPhone:"رقم الواتساب", addMarketer:"+ إضافة مسوقة",
+    newOrder:"إضافة طلبية جديدة", marketer:"المسوقة", product:"المنتج / الخدمة",
+    quantity:"الكمية", unitPrice:"سعر الوحدة (دج)", customer:"اسم الزبون",
+    wilaya:"الولاية", baladiya:"البلدية", addOrder:"إضافة",
+    marketerShareFixed:"💰 نصيب المسوقة (دج ثابت)",
+    loginTitle:"تسجيل الدخول", loginSubtitle:"سجّل دخولك بحساب Google",
+    orLabel:"أو", guestName:"الاسم", guestPlaceholder:"مثال: كريم",
+    continueAsGuest:"متابعة كزائر", skipLogin:"تخطي",
+    logout:"🚪 تسجيل الخروج", user:"مستخدم", guestEmail:"زائر",
+    bg:"الخلفية", login:"تسجيل الدخول",
+    backup:"نسخة احتياطية", import:"استيراد", install:"تثبيت التطبيق",
+    resetAll:"إعادة تعيين كاملة", menuGeneral:"عام", menuData:"البيانات",
+    menuInstall:"التطبيق", menuDanger:"خطر",
+    nowEntry:"الآن دخول", nowExit:"الآن خروج",
+    clearWorkshop:"🗑 مسح حساب الورشة", clearMonthAttendance:"مسح حضور الشهر",
+    clearAllAttendance:"مسح كل الحضور", clearHint:"🔑 لا يمكن التراجع.",
+    cur:"دج", hourShort:"س", minShort:"د", times:"مرة",
+    worked:"عمل", absentStatus:"لم يعمل", restDay:"راحة", onTime:"في الوقت",
+    notRegistered:"غير مسجل", noWorkers:"لا يوجد عمال.",
+    noWorkersShort:"لا يوجد عمال", noAttendanceMonth:"لا يوجد تسجيل لهذا الشهر",
+    noMarketers:"لا توجد مسوقات.", noOrders:"لا توجد طلبيات",
+    confirmDeleteWorker:"العامل \"{name}\" لديه سجلات. حذفه؟",
+    confirmDeleteWorkerNoLog:"حذف العامل \"{name}\"؟",
+    confirmDeleteMarketer:"حذف المسوقة \"{name}\"؟",
+    confirmDeleteRecord:"حذف هذا التسجيل؟",
+    confirmDeleteOrder:"حذف هذه الطلبية؟",
+    confirmResetWorkshop:"⚠️ تحذير: حذف كل البيانات.\nمتأكد؟",
+    confirmClearMonthAtt:"⚠️ حذف سجلات شهر {m}.\nمتأكد؟",
+    confirmClearAllAtt:"⚠️ حذف كل السجلات.\nمتأكد؟",
+    errWorkerName:"أدخل اسم العامل", errWorkerExists:"العامل موجود مسبقاً",
+    errNameEmpty:"الاسم فارغ", errAlreadyRegistered:"مسجل مسبقاً في هذا اليوم",
+    errExitAfterEntry:"الخروج بعد الدخول", errAddWorkers:"أضف عمالاً أولاً",
+    errChooseDate:"اختر التاريخ", errMarketerName:"أدخل اسم المسوقة",
+    errMarketerExists:"موجودة مسبقاً", errInvalidData:"بيانات غير صحيحة",
+    okOrderAdded:"✅ تمت الإضافة", okBgChanged:"✅ تم تغيير الخلفية",
+    okImported:"✅ تم الاستيراد", errInvalidFile:"ملف غير صالح",
+    confirmImport:"⚠️ استبدال البيانات. متأكد؟",
+    welcomeUser:"مرحباً {name} 👋",
+    dpNoteNoWorker:"⚠️ أضف عمالاً أولاً.", dpNoteFriday:"🚫 الجمعة راحة — 0 ساعة.",
+    dpNoteLate:"⏰ متأخر <b>{late} د</b> — خصم <b>{deduct} دج</b>.",
+    dpNoteOnTime:"✅ في الوقت (08:00).", dpNoteEarly:"✅ قبل الوقت الرسمي.",
+    dpNoteZeroHours:"⚠️ الخروج بعد الدخول.", dpNoteAlreadyRegistered:"ℹ️ مسجل مسبقاً.",
+    addWorkersShort:"-- أضف عمالاً --", addMarketersShort:"-- أضف مسوقة --",
+    installHint:"📲 iOS: Safari → المشاركة → إضافة للشاشة الرئيسية\n💻 Windows: Chrome → القائمة → تثبيت\n📱 Android: قائمة المتصفح → تثبيت التطبيق",
+    pdfBtn:"📄 PDF", waBtn:"📱 واتساب", printBtn:"🖨 طباعة",
+    loadFail:"⚠️ فشل تحميل pdf", noPdf:"لا يوجد كشف",
+    total:"المجموع", share:"نصيب المسوقة", order:"الطلبية"
+  },
+  fr: {
+    appSubtitle:"Système de gestion",
+    manageWorkers:"Gestion des employés", workerName:"Nom de l'employé",
+    workerWageLabel:"Salaire journalier (DA)", workerPhone:"Numéro WhatsApp",
+    addBtn:"+ Ajouter", workersCountLabel:"Nombre d'employés :",
+    logWork:"Enregistrer un jour", month:"Mois", worker:"Employé", day:"Jour",
+    entryTime:"Entrée", exitTime:"Sortie", registerWork:"✅ Enregistrer travail",
+    registerAbsent:"🚫 Absent", workHoursHint:"⏰ 08:00 → 12:30 + 13:00 → 16:00 = 7h30. Vendredi repos.",
+    dailyCalc:"🧮 Calcul du salaire", dailyWage:"Salaire journalier", lateLabel:"Retard",
+    hoursLabel:"Heures", deduction:"Déduction", dailyWageCalc:"Salaire du jour",
+    previewHint:"Choisissez employé et heures.",
+    monthlySummary:"Résumé mensuel", workDays:"Jours travaillés", absentDays:"Jours d'absence",
+    totalHours:"Total heures", monthlySalary:"Salaire mensuel", payslip:"Fiche",
+    monthLog:"Registre du mois", status:"Statut", entry:"Entrée", exit:"Sortie",
+    salary:"Salaire", delete:"Supprimer", chooseMonth:"Choisir le mois",
+    manageMarketers:"Gestion des commerciales", marketerName:"Nom de la commerciale",
+    marketerPhone:"Numéro WhatsApp", addMarketer:"+ Ajouter",
+    newOrder:"Nouvelle commande", marketer:"Commerciale", product:"Produit / Service",
+    quantity:"Quantité", unitPrice:"Prix unitaire (DA)", customer:"Nom du client",
+    wilaya:"Wilaya", baladiya:"Commune", addOrder:"Ajouter",
+    marketerShareFixed:"💰 Part commerciale (DA fixe)",
+    loginTitle:"Connexion", loginSubtitle:"Connectez-vous avec Google",
+    orLabel:"ou", guestName:"Nom", guestPlaceholder:"Ex : Karim",
+    continueAsGuest:"Continuer en invité", skipLogin:"Passer",
+    logout:"🚪 Déconnexion", user:"Utilisateur", guestEmail:"Invité",
+    bg:"Fond", login:"Connexion",
+    backup:"Sauvegarde", import:"Importer", install:"Installer l'app",
+    resetAll:"Réinitialisation complète", menuGeneral:"Général", menuData:"Données",
+    menuInstall:"Application", menuDanger:"Danger",
+    nowEntry:"Maintenant entrée", nowExit:"Maintenant sortie",
+    clearWorkshop:"🗑 Effacer compte", clearMonthAttendance:"Effacer présence du mois",
+    clearAllAttendance:"Effacer toute présence", clearHint:"🔑 Irréversible.",
+    cur:"DA", hourShort:"h", minShort:"min", times:"fois",
+    worked:"Travail", absentStatus:"Absent", restDay:"Repos", onTime:"À l'heure",
+    notRegistered:"Non enregistré", noWorkers:"Aucun employé.",
+    noWorkersShort:"Aucun employé", noAttendanceMonth:"Aucun enregistrement",
+    noMarketers:"Aucune commerciale.", noOrders:"Aucune commande",
+    confirmDeleteWorker:"L'employé \"{name}\" a des enregistrements. Supprimer ?",
+    confirmDeleteWorkerNoLog:"Supprimer \"{name}\" ?",
+    confirmDeleteMarketer:"Supprimer \"{name}\" ?",
+    confirmDeleteRecord:"Supprimer ?",
+    confirmDeleteOrder:"Supprimer cette commande ?",
+    confirmResetWorkshop:"⚠️ ATTENTION : toutes les données. Confirmer ?",
+    confirmClearMonthAtt:"⚠️ Effacer les enregistrements de {m}. Confirmer ?",
+    confirmClearAllAtt:"⚠️ Effacer TOUS les enregistrements. Confirmer ?",
+    errWorkerName:"Entrez le nom", errWorkerExists:"Déjà existant",
+    errNameEmpty:"Nom vide", errAlreadyRegistered:"Déjà enregistré",
+    errExitAfterEntry:"Sortie après entrée", errAddWorkers:"Ajoutez d'abord des employés",
+    errChooseDate:"Choisissez la date", errMarketerName:"Entrez le nom",
+    errMarketerExists:"Déjà existante", errInvalidData:"Données invalides",
+    okOrderAdded:"✅ Ajoutée", okBgChanged:"✅ Fond changé",
+    okImported:"✅ Import réussi", errInvalidFile:"Fichier invalide",
+    confirmImport:"⚠️ Remplacer les données ? Confirmer ?",
+    welcomeUser:"Bienvenue {name} 👋",
+    dpNoteNoWorker:"⚠️ Ajoutez d'abord des employés.", dpNoteFriday:"🚫 Vendredi = repos — 0h.",
+    dpNoteLate:"⏰ Retard <b>{late} min</b> — Déduction <b>{deduct} DA</b>.",
+    dpNoteOnTime:"✅ À l'heure (08:00).", dpNoteEarly:"✅ Avant l'heure.",
+    dpNoteZeroHours:"⚠️ Sortie après entrée.", dpNoteAlreadyRegistered:"ℹ️ Déjà enregistré.",
+    addWorkersShort:"-- Ajoutez --", addMarketersShort:"-- Ajoutez --",
+    installHint:"📲 iOS: Safari → Partager → Écran d'accueil\n💻 Windows: Chrome → Menu → Installer\n📱 Android: Menu → Installer",
+    pdfBtn:"📄 PDF", waBtn:"📱 WhatsApp", printBtn:"🖨 Imprimer",
+    loadFail:"⚠️ Échec PDF", noPdf:"Aucune fiche",
+    total:"Total", share:"Part commerciale", order:"Commande"
+  }
+};
+
+let currentLang = localStorage.getItem("lang") || "ar";
+function t(key, repl){
+  let s = (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
+  if(repl) for(const k in repl) s = s.split("{"+k+"}").join(repl[k]);
+  return s;
+}
+
+/* ═══ الحالة ═══ */
+function loadWorkers(){
+  let w=JSON.parse(localStorage.getItem("workers"));
+  if(!w||!w.length) w=[];
+  if(w.length && typeof w[0]==="string") w=w.map((n,i)=>({id:Date.now()+i,name:n,wage:2000,phone:""}));
+  else w=w.map((x,i)=>({id:x.id||(Date.now()+i),name:x.name,wage:Number(x.wage)||0,phone:x.phone||""}));
+  return w;
+}
+function loadMarketers(){
+  try{
+    let raw=JSON.parse(localStorage.getItem("marketers"))||[];
+    if(raw.length && typeof raw[0]==="string") return raw.map(name=>({name,phone:""}));
+    return raw.map(m=>({name:m.name||"",phone:m.phone||""}));
+  }catch(e){ return []; }
+}
+let workers = loadWorkers();
+let attendance = (JSON.parse(localStorage.getItem("attendance"))||[]).map(r=>({
+  id:r.id??(Date.now()+Math.random()), worker:r.worker, date:r.date,
+  entry:r.entry||"08:00", exit:r.exit||"16:00",
+  hours:Number(r.hours??7.5), lateMin:Number(r.lateMin??0),
+  status:r.status||"worked", dailyWage:Number(r.dailyWage??0), wage:Number(r.wage??0)
+}));
+let marketers = loadMarketers();
+let orders = (JSON.parse(localStorage.getItem("orders"))||[]).map(o=>({
+  ...o, customer:o.customer||"", wilaya:o.wilaya||"", baladiya:o.baladiya||"",
+  share:Number(o.share||0), total:Number(o.total||0), qty:Number(o.qty||0), price:Number(o.price||0)
+}));
+
+let currentPreview = null;
+
+function save(){
+  localStorage.setItem("workers", JSON.stringify(workers));
+  localStorage.setItem("attendance", JSON.stringify(attendance));
+  localStorage.setItem("marketers", JSON.stringify(marketers));
+  localStorage.setItem("orders", JSON.stringify(orders));
+}
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function currentMonth(){ return new Date().toISOString().slice(0,7); }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toMin(t){ const p=String(t||"0:0").split(":"); return (Number(p[0])||0)*60+(Number(p[1])||0); }
+function fmtNum(n){ return Number(n).toFixed(2).replace(/\.00$/,''); }
+function fmtDate(d){ if(!d) return "—"; const p=d.split("-"); return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d; }
+function isFriday(dateStr){ try{ return new Date(dateStr+'T00:00:00').getDay()===5; }catch(e){ return false; } }
+function normalizePhone(phone){ if(!phone) return ''; let d=phone.replace(/\D/g,''); if(d.startsWith('0')) d='213'+d.substring(1); return d; }
+
+/* ═══ الساعة الحية ═══ */
+function updateClock(){
+  const now=new Date();
+  const hh=String(now.getHours()).padStart(2,'0');
+  const mm=String(now.getMinutes()).padStart(2,'0');
+  const ss=String(now.getSeconds()).padStart(2,'0');
+  const el=document.getElementById("liveClock");
+  if(el) el.textContent=`${hh}:${mm}:${ss}`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+function nowTimeStr(){ const d=new Date(); return String(d.getHours()).padStart(2,'0')+":"+String(d.getMinutes()).padStart(2,'0'); }
+function useNowEntry(){ document.getElementById("attEntry").value = nowTimeStr(); document.getElementById("attDate").value = todayStr(); updateDayPreview(); }
+function useNowExit(){ document.getElementById("attExit").value = nowTimeStr(); updateDayPreview(); }
+
+/* ═══ القائمة ═══ */
+function toggleMenu(){
+  const m=document.getElementById("dropdownMenu"), o=document.getElementById("menuOverlay");
+  m.classList.contains("show") ? (m.classList.remove("show"),o.classList.remove("show")) : (m.classList.add("show"),o.classList.add("show"));
+}
+function menuAction(a){
+  toggleMenu();
+  setTimeout(()=>{
+    if(a==='lang') toggleLang();
+    if(a==='bg') document.getElementById('bgFileInput').click();
+    if(a==='login') showLoginOverlay();
+    if(a==='backup') backupData();
+    if(a==='import') document.getElementById('importFileInput').click();
+    if(a==='install') installApp();
+    if(a==='reset') resetWorkshop();
+  }, 150);
+}
+
+/* ═══ الخلفية ═══ */
+function handleBgUpload(e){
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    const dataUrl=ev.target.result;
+    localStorage.setItem("bgImage", dataUrl);
+    applyBg();
+    toast(t("okBgChanged"));
+  };
+  reader.readAsDataURL(file);
+  e.target.value="";
+}
+function applyBg(){
+  const bg=localStorage.getItem("bgImage");
+  if(bg) document.documentElement.style.setProperty('--bg-img', `url(${bg})`);
+}
+
+/* ═══ النسخ الاحتياطي ═══ */
+function backupData(){
+  const data={ workers, attendance, marketers, orders, exportedAt:new Date().toISOString() };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  downloadBlob(blob, `salon-backup-${todayStr()}.json`);
+  toast("✅ نسخة احتياطية");
+}
+function handleImport(e){
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(!confirm(t("confirmImport"))) return;
+      if(data.workers) workers=data.workers;
+      if(data.attendance) attendance=data.attendance;
+      if(data.marketers) marketers=data.marketers;
+      if(data.orders) orders=data.orders;
+      save(); renderAll();
+      toast(t("okImported"));
+    }catch(err){ alert(t("errInvalidFile")); }
+  };
+  reader.readAsText(file);
+  e.target.value="";
+}
+
+/* ═══ التثبيت ═══ */
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); deferredPrompt=e; });
+function installApp(){
+  if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt=null; }
+  else alert(t("installHint"));
+}
+
+/* ═══ تسجيل الدخول ═══ */
+let currentUser=(()=>{ try{ return JSON.parse(localStorage.getItem("currentUser")); }catch{ return null; } })();
+function decodeJwtPayload(token){
+  const b64=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
+  const pad=b64+"=".repeat((4-b64.length%4)%4);
+  return JSON.parse(decodeURIComponent(atob(pad).split("").map(c=>"%"+("00"+c.charCodeAt(0).toString(16)).slice(-2)).join("")));
+}
+function getInitials(name){ if(!name) return "?"; const p=name.trim().split(/\s+/); return p.length===1?p[0].slice(0,2).toUpperCase():(p[0][0]+p[p.length-1][0]).toUpperCase(); }
+function getAvatarUrl(user){
+  if(user && user.picture) return user.picture;
+  const txt=getInitials(user && (user.name || user.email));
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#c9a86a"/><text x="20" y="26" font-size="16" font-family="Arial" font-weight="bold" fill="#3d2c1e" text-anchor="middle">${txt}</text></svg>`);
+}
+function handleGoogleCredential(response){
+  try{
+    const p=decodeJwtPayload(response.credential);
+    const user={email:p.email,name:p.name||p.email,picture:p.picture||"",sub:p.sub,provider:"google"};
+    currentUser=user; localStorage.setItem("currentUser",JSON.stringify(user));
+    hideLoginOverlay(); renderUserChip();
+    toast(t("welcomeUser",{name:user.name}));
+  }catch(e){ alert("Google: "+e.message); }
+}
+function setupGoogleLogin(){
+  const isPlaceholder=!GOOGLE_CLIENT_ID||GOOGLE_CLIENT_ID.includes("YOUR_CLIENT_ID");
+  const btn=document.getElementById("g_id_signin");
+  if(isPlaceholder){ if(btn) btn.style.display="none"; return; }
+  let attempts=0;
+  const trySetup=()=>{
+    attempts++;
+    if(window.google && google.accounts && google.accounts.id){
+      try{
+        google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleGoogleCredential,auto_select:false});
+        if(btn){ btn.style.display="flex"; google.accounts.id.renderButton(btn,{theme:"filled_blue",size:"large",text:"continue_with",shape:"pill"}); }
+        return;
+      }catch(e){}
+    }
+    if(attempts<30) setTimeout(trySetup,200);
+  };
+  trySetup();
+}
+function continueAsGuest(){
+  const name=document.getElementById("guestName").value.trim();
+  if(!name){ alert(t("errNameEmpty")); return; }
+  const user={email:"",name,picture:"",sub:"guest-"+Date.now(),provider:"guest"};
+  currentUser=user; localStorage.setItem("currentUser",JSON.stringify(user));
+  hideLoginOverlay(); renderUserChip();
+  toast(t("welcomeUser",{name}));
+}
+function skipLogin(){ localStorage.setItem("loginSkipped","1"); hideLoginOverlay(); renderUserChip(); }
+function logout(){
+  if(!confirm("Logout ?")) return;
+  currentUser=null; localStorage.removeItem("currentUser");
+  document.getElementById("userMenu").style.display="none";
+  renderUserChip(); showLoginOverlay();
+}
+function showLoginOverlay(){ document.getElementById("loginOverlay").style.display="flex"; setupGoogleLogin(); }
+function hideLoginOverlay(){ document.getElementById("loginOverlay").style.display="none"; }
+function renderUserChip(){
+  const chip=document.getElementById("userChip");
+  const loginLabel=document.getElementById("loginMenuLabel");
+  if(currentUser){
+    chip.innerHTML=`<img class="user-avatar" src="${getAvatarUrl(currentUser)}" onerror="this.style.visibility='hidden'"><span class="user-name">${esc(currentUser.name || currentUser.email || t("user"))}</span>`;
+    chip.style.display="flex";
+    if(loginLabel) loginLabel.parentElement.style.display="none";
+    document.getElementById("menuUserName").textContent=currentUser.name||t("user");
+    document.getElementById("menuUserEmail").textContent=currentUser.email||t("guestEmail");
+  } else {
+    chip.style.display="none";
+    if(loginLabel) loginLabel.parentElement.style.display="flex";
+  }
+}
+function toggleUserMenu(){ if(!currentUser) return; const m=document.getElementById("userMenu"); m.style.display=m.style.display==="none"?"block":"none"; }
+
+function toast(msg){
+  const tt=document.createElement("div");
+  tt.style.cssText="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#3d2c1e;color:#f5e6c8;padding:12px 24px;border-radius:12px;font-size:14px;font-weight:600;z-index:10001;box-shadow:0 4px 20px rgba(0,0,0,.3);max-width:90%";
+  tt.textContent=msg; document.body.appendChild(tt);
+  setTimeout(()=>tt.remove(),2500);
+}
+
+/* ═══ اللغة ═══ */
+function applyLang(){
+  document.documentElement.lang=currentLang;
+  document.documentElement.dir=currentLang==="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.getAttribute("data-i18n"); if(k) el.innerHTML=t(k); });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{ const k=el.getAttribute("data-i18n-placeholder"); if(k) el.placeholder=t(k); });
+  const langMenu=document.getElementById("langMenuLabel");
+  if(langMenu) langMenu.textContent=currentLang==="ar"?"Français":"العربية";
+  renderAll();
+  if(document.getElementById("loginOverlay").style.display==="flex") setupGoogleLogin();
+}
+function toggleLang(){ currentLang=currentLang==="ar"?"fr":"ar"; localStorage.setItem("lang",currentLang); applyLang(); }
+
+/* ═══ التنقل ═══ */
+function showPage(name, btn){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.remove("active"));
+  document.getElementById("page-"+name).classList.add("active");
+  if(btn) btn.classList.add("active");
+  if(name==="workers") renderWorkersPage();
+  if(name==="payslips") renderPayslipsPage();
+  if(name==="marketers"){ renderMarketers(); fillMarketerSelect(); fillWilayaSelect(); updateOrderPreview(); }
+  if(name==="orders") renderOrders();
+  if(name==="workshop") renderWorkshop();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ═══ حساب أجر اليوم ═══ */
+function computeDay(entry, exit, dailyWage, date){
+  if(date && isFriday(date)) return {hours:0,lateMin:0,deduction:0,wage:0};
+  const start=toMin(WORK_START), e=toMin(entry), x=toMin(exit);
+  let hours=Math.max(0,(x-e)/60);
+  const ls=toMin(MORNING_END), le=toMin(AFTERNOON_START);
+  if(e<ls && x>le) hours=hours-0.5;
+  const lateMin=Math.max(0,e-start);
+  const deduction=dailyWage*Math.min(lateMin/60,HOURS_PER_DAY)/HOURS_PER_DAY;
+  let wage=dailyWage*hours/HOURS_PER_DAY;
+  if(wage>dailyWage) wage=dailyWage;
+  return {hours:+hours.toFixed(2),lateMin,deduction:+deduction.toFixed(2),wage:+wage.toFixed(2)};
+}
+function updateDayPreview(){
+  const worker=document.getElementById("workerSelect").value;
+  const date=document.getElementById("attDate").value;
+  const entry=document.getElementById("attEntry").value||WORK_START;
+  const exit=document.getElementById("attExit").value||WORK_END;
+  const w=workers.find(x=>x.name===worker);
+  const daily=w?Number(w.wage)||0:0;
+  const r=computeDay(entry,exit,daily,date);
+  const cur=t("cur");
+  document.getElementById("dpWorker").textContent=worker||"—";
+  document.getElementById("dpDaily").textContent=fmtNum(daily)+" "+cur;
+  document.getElementById("dpLate").textContent=r.lateMin>0?r.lateMin+" "+t("minShort"):"0";
+  document.getElementById("dpHours").textContent=fmtNum(r.hours)+" "+t("hourShort");
+  document.getElementById("dpDeduct").textContent=r.deduction>0?"-"+fmtNum(r.deduction)+" "+cur:"0";
+  document.getElementById("dpWage").textContent=fmtNum(r.wage)+" "+cur;
+  const notes=[];
+  if(!worker) notes.push(t("dpNoteNoWorker"));
+  if(date && isFriday(date)) notes.push(t("dpNoteFriday"));
+  else {
+    if(r.lateMin>0) notes.push(t("dpNoteLate",{late:r.lateMin,deduct:fmtNum(r.deduction)}));
+    else if(entry===WORK_START) notes.push(t("dpNoteOnTime"));
+    else if(toMin(entry)<toMin(WORK_START)) notes.push(t("dpNoteEarly"));
+    if(r.hours===0) notes.push(t("dpNoteZeroHours"));
+  }
+  if(worker && date && attendance.some(a=>a.worker===worker && a.date===date)) notes.push(t("dpNoteAlreadyRegistered"));
+  document.getElementById("dpNote").innerHTML=notes.join("<br>")||t("previewHint");
+}
+
+/* ═══ العمال ═══ */
+function addWorker(){
+  const inp=document.getElementById("newWorkerName");
+  const wage=Number(document.getElementById("newWorkerWage").value)||0;
+  const phone=document.getElementById("newWorkerPhone").value.trim();
+  const name=inp.value.trim();
+  if(!name){ alert(t("errWorkerName")); return; }
+  if(workers.some(w=>w.name===name)){ alert(t("errWorkerExists")); return; }
+  workers.push({id:Date.now()+Math.random(),name,wage,phone});
+  save(); inp.value=""; document.getElementById("newWorkerPhone").value="";
+  renderWorkersPage();
+}
+function saveWorker(i){
+  const name=document.getElementById("workerName-"+i).value.trim();
+  const wage=Number(document.getElementById("workerWage-"+i).value)||0;
+  if(!name){ alert(t("errNameEmpty")); return; }
+  const old=workers[i].name;
+  workers[i].name=name; workers[i].wage=wage;
+  if(old!==name) attendance.forEach(r=>{ if(r.worker===old) r.worker=name; });
+  save(); renderWorkersPage();
+}
+function deleteWorker(i){
+  const name=workers[i].name;
+  if(attendance.some(r=>r.worker===name)){ if(!confirm(t("confirmDeleteWorker",{name}))) return; }
+  else if(!confirm(t("confirmDeleteWorkerNoLog",{name}))) return;
+  attendance=attendance.filter(r=>r.worker!==name);
+  workers.splice(i,1); save(); renderWorkersPage();
+}
+function renderWorkersList(){
+  document.getElementById("workerCount").textContent=workers.length;
+  document.getElementById("workersList").innerHTML = workers.length
+    ? workers.map((w,i)=>`
+      <div class="list-item">
+        <div class="top">
+          <div class="num">${i+1}</div>
+          <div class="info">
+            <div class="name-text">${esc(w.name)}</div>
+            ${w.phone?`<div class="phone-text">📱 ${esc(w.phone)}</div>`:`<div class="phone-text" style="opacity:.5">—</div>`}
+          </div>
+          <input class="wage-input" type="number" min="0" id="workerWage-${i}" value="${Number(w.wage)||0}">
+        </div>
+        <div class="actions">
+          <input style="flex:1;min-width:120px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:#fff" id="workerName-${i}" value="${esc(w.name)}">
+          <button class="pill edit" onclick="saveWorker(${i})">💾</button>
+          <button class="pill pdf" onclick="openPayslipPreview('${esc(w.name)}')">👁</button>
+          <button class="pill delete" onclick="deleteWorker(${i})">🗑</button>
+        </div>
+      </div>`).join("")
+    : `<div class="hint">${t("noWorkers")}</div>`;
+}
+function fillWorkerSelect(){
+  const sel=document.getElementById("workerSelect");
+  sel.innerHTML = workers.length
+    ? workers.map(w=>`<option value="${esc(w.name)}">${esc(w.name)}</option>`).join("")
+    : `<option value="">${t("addWorkersShort")}</option>`;
+}
+function addRecord(status){
+  const worker=document.getElementById("workerSelect").value;
+  const date=document.getElementById("attDate").value;
+  let entry=document.getElementById("attEntry").value||WORK_START;
+  let exit=document.getElementById("attExit").value||WORK_END;
+  if(!worker){ alert(t("errAddWorkers")); return; }
+  if(!date){ alert(t("errChooseDate")); return; }
+  if(attendance.some(r=>r.worker===worker && r.date===date)){ alert(t("errAlreadyRegistered")); return; }
+  const w=workers.find(x=>x.name===worker);
+  const dailyWage=w?Number(w.wage)||0:0;
+  let hours=0,lateMin=0,wage=0,finalStatus=status;
+  if(isFriday(date)){
+    finalStatus="rest"; entry=""; exit="";
+    if(!confirm(t("dpNoteFriday")+"\n\n"+(currentLang==="ar"?"متابعة؟":"Continuer ?"))) return;
+  } else if(status==="worked"){
+    if(toMin(exit)<=toMin(entry)){ alert(t("errExitAfterEntry")); return; }
+    const c=computeDay(entry,exit,dailyWage,date);
+    hours=c.hours; lateMin=c.lateMin; wage=c.wage;
+  } else { entry=""; exit=""; }
+  attendance.push({id:Date.now()+Math.random(),worker,date,entry,exit,hours,lateMin,status:finalStatus,dailyWage,wage});
+  save(); renderWorkersPage();
+}
+function deleteAttendance(id){
+  if(!confirm(t("confirmDeleteRecord"))) return;
+  attendance=attendance.filter(r=>String(r.id)!==String(id));
+  save(); renderWorkersPage();
+}
+function monthWorkerStats(name, month){
+  const list=attendance.filter(r=>r.worker===name && r.date.startsWith(month));
+  const worked=list.filter(r=>r.status==="worked");
+  const absent=list.filter(r=>r.status==="absent");
+  const rest=list.filter(r=>r.status==="rest");
+  const hours=worked.reduce((s,r)=>s+Number(r.hours||0),0);
+  const wage=worked.reduce((s,r)=>s+Number(r.wage||0),0);
+  const late=worked.filter(r=>Number(r.lateMin)>0).length;
+  const totalLateMin=worked.reduce((s,r)=>s+Number(r.lateMin||0),0);
+  return {list,worked,absent,rest,hours,wage,late,totalLateMin};
+}
+function renderWorkersPage(){
+  renderWorkersList(); fillWorkerSelect();
+  const month=document.getElementById("attMonth").value||currentMonth();
+  const cur=t("cur");
+  document.getElementById("workerSummary").innerHTML = workers.length
+    ? workers.map(w=>{
+        const st=monthWorkerStats(w.name,month);
+        return `<tr>
+          <td><b>${esc(w.name)}</b></td>
+          <td>${st.worked.length}</td>
+          <td>${st.absent.length}</td>
+          <td>${st.late?`<span class="pill late">${st.late} ${t("times")}</span>`:"—"}</td>
+          <td>${fmtNum(st.hours)}</td>
+          <td><b>${fmtNum(st.wage)} ${cur}</b></td>
+          <td><button class="pill pdf" onclick="openPayslipPreview('${esc(w.name)}')">👁</button></td>
+        </tr>`;
+      }).join("")
+    : `<tr><td colspan="7">${t("noWorkersShort")}</td></tr>`;
+  const list=attendance.filter(r=>r.date.startsWith(month));
+  const sorted=[...list].sort((a,b)=>a.date.localeCompare(b.date)||a.worker.localeCompare(b.worker));
+  document.getElementById("attendanceList").innerHTML = sorted.length
+    ? sorted.map(r=>{
+        const isWork=r.status==="worked";
+        let sp=`<span class="pill none">—</span>`;
+        if(isWork) sp=`<span class="pill ok">${t("worked")}</span>`;
+        else if(r.status==="absent") sp=`<span class="pill abs">${t("absentStatus")}</span>`;
+        else if(r.status==="rest") sp=`<span class="pill rest">${t("restDay")}</span>`;
+        return `<tr>
+          <td>${fmtDate(r.date)}</td><td>${esc(r.worker)}</td><td>${sp}</td>
+          <td>${isWork?(r.entry||"—"):"—"}</td><td>${isWork?(r.exit||"—"):"—"}</td>
+          <td>${isWork&&r.lateMin>0?`<span class="pill late">+${r.lateMin} ${t("minShort")}</span>`:"—"}</td>
+          <td>${isWork?fmtNum(r.hours):"0"}</td>
+          <td>${isWork?fmtNum(r.wage)+" "+cur:"0"}</td>
+          <td><button class="pill delete" onclick="deleteAttendance('${r.id}')">🗑</button></td>
+        </tr>`;
+      }).join("")
+    : `<tr><td colspan="9">${t("noAttendanceMonth")}</td></tr>`;
+  updateDayPreview();
+}
+
+/* ═══ مسح الحضور ═══ */
+function clearMonthAttendance(){
+  const month=document.getElementById("attMonth").value||currentMonth();
+  const n=attendance.filter(r=>r.date.startsWith(month)).length;
+  if(!n){ alert("—"); return; }
+  if(!confirm(t("confirmClearMonthAtt",{m:month}))) return;
+  attendance=attendance.filter(r=>!r.date.startsWith(month));
+  save(); renderWorkersPage(); toast("✅");
+}
+function clearAllAttendance(){
+  if(!attendance.length){ alert("—"); return; }
+  if(!confirm(t("confirmClearAllAtt"))) return;
+  attendance=[]; save(); renderWorkersPage(); toast("✅");
+}
+function resetWorkshop(){
+  if(!confirm(t("confirmResetWorkshop"))) return;
+  workers=[]; attendance=[]; marketers=[]; orders=[];
+  save(); renderAll(); toast("✅");
+}
+
+/* ═══ كشف العامل ═══ */
+function buildWorkerReportHTML(name, month){
+  const w=workers.find(x=>x.name===name);
+  const st=monthWorkerStats(name,month);
+  const cur=t("cur");
+  const dailyWage=w?Number(w.wage)||0:0;
+  const sorted=[...st.list].sort((a,b)=>a.date.localeCompare(b.date));
+  const rows = sorted.length ? sorted.map(r=>{
+    const isWork=r.status==="worked";
+    let statusText="—";
+    if(isWork) statusText=t("worked");
+    else if(r.status==="absent") statusText=t("absentStatus");
+    else if(r.status==="rest") statusText=t("restDay");
+    return `<tr>
+      <td>${fmtDate(r.date)}</td><td>${statusText}</td>
+      <td>${isWork?(r.entry||"—"):"—"}</td><td>${isWork?(r.exit||"—"):"—"}</td>
+      <td>${isWork&&r.lateMin>0?r.lateMin+" "+t("minShort"):"—"}</td>
+      <td>${isWork?fmtNum(r.hours):"0"}</td><td>${isWork?fmtNum(r.wage):"0"}</td>
+    </tr>`;
+  }).join("") : `<tr><td colspan="7" style="padding:20px;color:#999;text-align:center">${t("noAttendanceMonth")}</td></tr>`;
+  return `<div style="font-family:-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;direction:${currentLang==="ar"?"rtl":"ltr"};background:#fff;padding:20px;color:#1f1f1f">
+    <div style="text-align:center;padding-bottom:14px;border-bottom:3px solid #c9a86a;margin-bottom:20px">
+      <h1 style="color:#3d2c1e;font-family:Georgia,serif;margin:0 0 6px;font-size:22px;letter-spacing:2px">Salon de Lux Chez Kadri</h1>
+      <p style="color:#8a6d3b;margin:0;font-size:11px;letter-spacing:3px">— ${t("payslip")} —</p>
+    </div>
+    <div style="background:#f5f0e6;padding:14px 18px;border-radius:10px;margin-bottom:20px;border-${currentLang==="ar"?"right":"left"}:5px solid #c9a86a">
+      <p style="margin:6px 0;font-size:13px"><strong style="color:#3d2c1e;display:inline-block;min-width:110px">${t("worker")}:</strong> ${esc(name)}</p>
+      <p style="margin:6px 0;font-size:13px"><strong style="color:#3d2c1e;display:inline-block;min-width:110px">${t("month")}:</strong> ${month}</p>
+      <p style="margin:6px 0;font-size:13px"><strong style="color:#3d2c1e;display:inline-block;min-width:110px">${t("dailyWage")}:</strong> ${fmtNum(dailyWage)} ${cur}</p>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:20px">
+      <thead><tr style="background:#3d2c1e;color:#f5e6c8">
+        <th style="border:1px solid #d8cfbe;padding:8px">${t("day")}</th>
+        <th style="border:1px solid #d8cfbe;padding:8px">${t("status")}</th>
+        <th style="border:1px solid #d8cfbe;padding:8px">${t("entry")}</th>
+        <th style="border:1px solid #d8cfbe;padding:8px">${t("exit")}</th>
+        <th style="border:1px solid #d8cfbe;padding:8px">${t("lateLabel")}</th>
+        <th style="border:1px solid #d8cfbe;padding:8px">${t("hoursLabel")}</th>
+        <th style="border:1px solid #d8cfbe;padding:8px">${t("salary")} (${cur})</th>
+      </tr></thead><tbody>${rows}</tbody>
+    </table>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:16px;font-size:13px">
+      <div style="background:#f5f0e6;padding:10px 14px;border-radius:8px"><b>${t("workDays")}:</b> ${st.worked.length}</div>
+      <div style="background:#f5f0e6;padding:10px 14px;border-radius:8px"><b>${t("absentDays")}:</b> ${st.absent.length}</div>
+      <div style="background:#f5f0e6;padding:10px 14px;border-radius:8px"><b>${t("totalHours")}:</b> ${fmtNum(st.hours)} ${t("hourShort")}</div>
+    </div>
+    <div style="background:#3d2c1e;color:#f5e6c8;padding:18px;border-radius:10px;text-align:center;border:2px solid #c9a86a">
+      <div style="font-size:12px;opacity:.85;margin-bottom:6px">${t("monthlySalary")}</div>
+      <div style="font-size:22px;font-weight:bold;color:#d9ba82">${fmtNum(st.wage)} ${cur}</div>
+    </div>
+  </div>`;
+}
+
+/* ═══ محرك PDF ═══ */
+async function htmlToPdfBlob(htmlString){
+  if(typeof html2canvas==='undefined') throw new Error('html2canvas not loaded');
+  const JsPDF=(window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+  if(!JsPDF) throw new Error('jsPDF not loaded');
+  const wrapper=document.createElement('div');
+  wrapper.style.cssText=['position:absolute','top:0','left:-99999px','width:210mm','min-height:297mm','padding:0','background:#fff','z-index:-1','direction:'+(currentLang==='ar'?'rtl':'ltr'),'box-sizing:border-box','color:#1f1f1f'].join(';');
+  wrapper.innerHTML=htmlString;
+  document.body.appendChild(wrapper);
+  try{ if(document.fonts && document.fonts.ready) await document.fonts.ready; }catch(e){}
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,180))));
+  const canvas=await html2canvas(wrapper,{
+    scale:Math.min(2,window.devicePixelRatio||1),
+    useCORS:true,logging:false,backgroundColor:'#fff',
+    scrollX:0,scrollY:-window.scrollY,
+    windowWidth:wrapper.scrollWidth,windowHeight:wrapper.scrollHeight,
+    width:wrapper.scrollWidth,height:wrapper.scrollHeight
+  });
+  if(!canvas || canvas.width===0 || canvas.height===0){ wrapper.remove(); throw new Error('canvas 0x0'); }
+  const imgData=canvas.toDataURL('image/jpeg',0.95);
+  const pdf=new JsPDF({unit:'mm',format:'a4',orientation:'portrait'});
+  const pageH=297, imgW=210, imgH=canvas.height*imgW/canvas.width;
+  let remaining=imgH, y=0, first=true;
+  while(remaining>0.5){
+    if(!first) pdf.addPage();
+    first=false;
+    pdf.addImage(imgData,'JPEG',0,y,imgW,imgH,undefined,'FAST');
+    remaining-=pageH; y-=pageH;
+  }
+  const blob=pdf.output('blob');
+  wrapper.remove();
+  return blob;
+}
+
+/* ═══ أدوات ═══ */
+function downloadBlob(blob, filename){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function showLoading(text){
+  hideLoading();
+  const el=document.createElement('div');
+  el.className='loading-overlay'; el.id='appLoadingOverlay';
+  el.innerHTML=`<div class="loading-box"><div class="loading-spinner"></div><div class="loading-text">${esc(text||'...')}</div></div>`;
+  document.body.appendChild(el);
+}
+function hideLoading(){ const el=document.getElementById('appLoadingOverlay'); if(el) el.remove(); }
+
+/* ═══ صفحة الكشوف ═══ */
+function renderPayslipsPage(){
+  const month=document.getElementById("payslipMonth").value||currentMonth();
+  document.getElementById("payslipMonth").value=month;
+  let totalSalary=0;
+  document.getElementById("payslipsList").innerHTML = workers.length
+    ? workers.map((w,i)=>{
+        const st=monthWorkerStats(w.name,month);
+        totalSalary+=st.wage;
+        return `<div class="list-item">
+          <div class="top">
+            <div class="num">${i+1}</div>
+            <div class="info">
+              <div class="name-text">${esc(w.name)}</div>
+              <div class="phone-text">${st.worked.length} • ${fmtNum(st.hours)} ${t("hourShort")} • ${fmtNum(st.wage)} ${t("cur")}</div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="pill edit" onclick="openPayslipPreview('${esc(w.name)}')">👁</button>
+            <button class="pill pdf" onclick="downloadPayslipPDF('${esc(w.name)}')">${t("pdfBtn")}</button>
+            <button class="pill wa" onclick="sharePayslipWhatsApp('${esc(w.name)}')">${t("waBtn")}</button>
+            <button class="pill print" onclick="printPayslip('${esc(w.name)}')">${t("printBtn")}</button>
+          </div>
+        </div>`;
+      }).join("")
+    : `<div class="hint">${t("noWorkers")}</div>`;
+  document.getElementById("psTotalWorkers").textContent=workers.length;
+  document.getElementById("psTotalSalary").textContent=fmtNum(totalSalary);
+}
+function openPayslipPreview(name){
+  const month=document.getElementById("payslipMonth")?.value||currentMonth();
+  currentPreview={name,month};
+  document.getElementById("previewContainer").innerHTML=buildWorkerReportHTML(name,month);
+  showPage('preview');
+}
+async function downloadCurrentPreviewPDF(){
+  if(!currentPreview){ alert(t("noPdf")); return; }
+  await downloadPayslipPDF(currentPreview.name);
+}
+async function shareCurrentPreviewWhatsApp(){
+  if(!currentPreview){ alert(t("noPdf")); return; }
+  await sharePayslipWhatsApp(currentPreview.name);
+}
+function printCurrentPreview(){
+  if(!currentPreview){ alert(t("noPdf")); return; }
+  printPayslip(currentPreview.name);
+}
+async function downloadPayslipPDF(name){
+  const month=document.getElementById("payslipMonth")?.value||currentMonth();
+  showLoading(t("waLoading")||'...');
+  try{
+    const blob=await htmlToPdfBlob(buildWorkerReportHTML(name,month));
+    const safe=String(name).replace(/[\\/:*?"<>|]/g,'_');
+    downloadBlob(blob, `كشف-${safe}-${month}.pdf`);
+    toast("✅");
+  }catch(e){ alert(t("loadFail")+"\n"+(e.message||e)); }
+  finally{ hideLoading(); }
+}
+async function sharePayslipWhatsApp(name){
+  const month=document.getElementById("payslipMonth")?.value||currentMonth();
+  const w=workers.find(x=>x.name===name);
+  const st=monthWorkerStats(name,month);
+  const phone=normalizePhone(w?(w.phone||''):'');
+  const messageText=`📋 ${t("payslip")}: ${name}\n📅 ${month}\n🛠 ${st.worked.length}\n⏰ ${fmtNum(st.hours)} ${t("hourShort")}\n💰 ${fmtNum(st.wage)} ${t("cur")}`;
+  showLoading('...');
+  let pdfBlob=null;
+  try{ pdfBlob=await htmlToPdfBlob(buildWorkerReportHTML(name,month)); }
+  catch(e){ hideLoading(); alert(t("loadFail")+"\n"+(e.message||e)); return; }
+  hideLoading();
+  const filename=`كشف-${name}-${month}.pdf`;
+  try{
+    if(pdfBlob && navigator.canShare && navigator.share){
+      const file=new File([pdfBlob],filename,{type:'application/pdf'});
+      if(navigator.canShare({files:[file]})){
+        await navigator.share({files:[file], title:`${t("payslip")} ${name}`, text:messageText});
+        toast("✅"); return;
+      }
+    }
+  }catch(e){ if(e && e.name==='AbortError') return; }
+  if(pdfBlob){ downloadBlob(pdfBlob,filename); toast("📄"); }
+  if(phone){ window.open(`https://wa.me/${phone}?text=${encodeURIComponent(messageText)}`,'_blank'); }
+  else alert(t("waNoNumber")||"⚠️");
+}
+function printPayslip(name){
+  const month=document.getElementById("payslipMonth")?.value||currentMonth();
+  const html=buildWorkerReportHTML(name,month);
+  const w=window.open('', '_blank', 'width=900,height=700');
+  if(!w){ alert("⚠️"); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(name)}</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;padding:20px;background:#fff}@media print{body{padding:8px}@page{margin:1.2cm}}</style></head><body>${html}</body></html>`);
+  w.document.close();
+  w.onload=()=>setTimeout(()=>{ try{ w.focus(); w.print(); }catch(e){} }, 500);
+}
+async function downloadAllPayslipsZIP(){
+  if(!workers.length){ alert("—"); return; }
+  if(typeof JSZip==='undefined'){ alert("JSZip ?"); return; }
+  const month=document.getElementById("payslipMonth")?.value||currentMonth();
+  const zip=new JSZip();
+  const total=workers.length;
+  showLoading('...');
+  try{
+    for(let i=0;i<total;i++){
+      const w=workers[i];
+      showLoading(`${i+1}/${total}: ${w.name}`);
+      try{
+        const blob=await htmlToPdfBlob(buildWorkerReportHTML(w.name,month));
+        const safe=String(w.name).replace(/[\\/:*?"<>|]/g,'_');
+        zip.file(`كشف-${safe}-${month}.pdf`,blob);
+      }catch(e){}
+    }
+    showLoading('ZIP...');
+    const zipBlob=await zip.generateAsync({type:'blob'});
+    downloadBlob(zipBlob, `كشوف-${month}.zip`);
+    toast("✅ ZIP");
+  }catch(e){ alert("⚠️ "+e.message); }
+  finally{ hideLoading(); }
+}
+function printAllPayslips(){
+  if(!workers.length){ alert("—"); return; }
+  const month=document.getElementById("payslipMonth")?.value||currentMonth();
+  const pages=workers.map(w=>`<div style="page-break-after:always">${buildWorkerReportHTML(w.name,month)}</div>`).join('');
+  const w=window.open('', '_blank', 'width=900,height=700');
+  if(!w){ alert("⚠️"); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>—</title><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;padding:20px;background:#fff}@media print{body{padding:8px}@page{margin:1.2cm}}</style></head><body>${pages}</body></html>`);
+  w.document.close();
+  w.onload=()=>setTimeout(()=>{ try{ w.focus(); w.print(); }catch(e){} }, 600);
+}
+function showPayslipWhatsAppModal(){
+  if(!workers.length){ alert("—"); return; }
+  const modal=document.createElement('div');
+  modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px';
+  const list=workers.map(w=>`
+    <button data-name="${esc(w.name)}" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;background:#fff;text-align:right;cursor:pointer;font-size:14px;border-bottom:1px solid #f0e8d6;color:#3d2c1e">
+      <span style="width:32px;height:32px;border-radius:50%;background:#c9a86a;color:#3d2c1e;display:flex;align-items:center;justify-content:center;font-weight:700">${esc((w.name||'?').slice(0,1))}</span>
+      <span style="flex:1">${esc(w.name)}</span>
+      ${w.phone?'<span style="font-size:11px;color:#16a34a">📱</span>':'<span style="font-size:11px;color:#999">—</span>'}
+    </button>`).join('');
+  modal.innerHTML=`<div style="background:#fff;border-radius:14px;max-width:420px;width:100%;max-height:80vh;overflow:hidden;display:flex;flex-direction:column">
+    <div style="padding:14px;background:#3d2c1e;color:#f5e6c8;display:flex;justify-content:space-between;align-items:center">
+      <strong>📱</strong>
+      <button id="waModalClose" style="background:transparent;border:0;color:#f5e6c8;font-size:22px;padding:0 8px">×</button>
+    </div>
+    <div style="overflow-y:auto;flex:1">${list}</div></div>`;
+  modal.addEventListener('click', e=>{
+    if(e.target===modal) modal.remove();
+    const btn=e.target.closest('button[data-name]');
+    if(btn){ const n=btn.getAttribute('data-name'); modal.remove(); sharePayslipWhatsApp(n); }
+  });
+  modal.querySelector('#waModalClose').onclick=()=>modal.remove();
+  document.body.appendChild(modal);
+}
+
+/* ═══ المسوقات ═══ */
+function addMarketer(){
+  const nameInp=document.getElementById("marketerName");
+  const phoneInp=document.getElementById("marketerPhone");
+  const name=nameInp.value.trim();
+  const phone=phoneInp.value.trim();
+  if(!name){ alert(t("errMarketerName")); return; }
+  if(marketers.some(m=>m.name===name)){ alert(t("errMarketerExists")); return; }
+  marketers.push({name,phone});
+  save(); nameInp.value=""; phoneInp.value="";
+  renderMarketers(); fillMarketerSelect();
+}
+function deleteMarketer(i){
+  const name=marketers[i].name;
+  if(orders.some(o=>o.marketer===name)){ if(!confirm(t("confirmDeleteMarketer",{name}))) return; }
+  else if(!confirm(t("confirmDeleteMarketer",{name}))) return;
+  orders=orders.filter(o=>o.marketer!==name);
+  marketers.splice(i,1); save(); renderMarketers(); fillMarketerSelect();
+}
+function editMarketerPhone(i){
+  const m=marketers[i];
+  const np=prompt(`${m.name}:`, m.phone||"");
+  if(np===null) return;
+  m.phone=np.trim(); save(); renderMarketers();
+}
+function renderMarketers(){
+  document.getElementById("marketersList").innerHTML = marketers.length
+    ? marketers.map((m,i)=>`
+      <div class="list-item">
+        <div class="top">
+          <div class="num">${i+1}</div>
+          <div class="info">
+            <div class="name-text">${esc(m.name)}</div>
+            ${m.phone?`<div class="phone-text">📱 ${esc(m.phone)}</div>`:`<div class="phone-text" style="opacity:.5">—</div>`}
+          </div>
+        </div>
+        <div class="actions">
+          <button class="pill edit" onclick="editMarketerPhone(${i})">📱</button>
+          <button class="pill pdf" onclick="openMarketerPreview('${esc(m.name)}')">👁</button>
+          <button class="pill wa" onclick="shareMarketerWhatsApp('${esc(m.name)}')">${t("waBtn")}</button>
+          <button class="pill delete" onclick="deleteMarketer(${i})">🗑</button>
+        </div>
+      </div>`).join("")
+    : `<div class="hint">${t("noMarketers")}</div>`;
+}
+function fillMarketerSelect(){
+  const sel=document.getElementById("orderMarketer");
+  sel.innerHTML = marketers.length
+    ? marketers.map(m=>`<option value="${esc(m.name)}">${esc(m.name)}</option>`).join("")
+    : `<option value="">${t("addMarketersShort")}</option>`;
+}
+function fillWilayaSelect(){
+  const sel=document.getElementById("orderWilaya");
+  if(!sel) return;
+  sel.innerHTML=`<option value="">— ${t("wilaya")} —</option>` + Object.keys(WILAYAS).map(w=>`<option value="${esc(w)}">${esc(w)}</option>`).join("");
+}
+function fillBaladiyas(){
+  const w=document.getElementById("orderWilaya").value;
+  const sel=document.getElementById("orderBaladiya");
+  if(!sel) return;
+  const list = w && WILAYAS[w] ? WILAYAS[w] : [];
+  sel.innerHTML = list.length
+    ? `<option value="">— ${t("baladiya")} —</option>` + list.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join("")
+    : `<option value="">—</option>`;
+}
+function updateOrderPreview(){
+  const qty=Number(document.getElementById("orderQty").value)||0;
+  const price=Number(document.getElementById("orderPrice").value)||0;
+  const share=Number(document.getElementById("orderShare").value)||0;
+  const total=qty*price;
+  document.getElementById("orderPreview").innerHTML=`
+    <div><strong>${fmtNum(total)}</strong><br><span style="font-size:11px">${t("total")}</span></div>
+    <div><strong>${fmtNum(share)}</strong><br><span style="font-size:11px">${t("share")}</span></div>`;
+}
+function addOrder(){
+  const marketer=document.getElementById("orderMarketer").value;
+  const item=document.getElementById("orderItem").value.trim();
+  const qty=Number(document.getElementById("orderQty").value)||0;
+  const price=Number(document.getElementById("orderPrice").value)||0;
+  const share=Number(document.getElementById("orderShare").value)||0;
+  const customer=document.getElementById("orderCustomer").value.trim();
+  const wilaya=document.getElementById("orderWilaya").value;
+  const baladiya=document.getElementById("orderBaladiya").value;
+  if(!marketer){ alert(t("errAddMarketers")||"—"); return; }
+  if(!item || qty<=0 || price<=0){ alert(t("errInvalidData")); return; }
+  const total=qty*price;
+  orders.push({id:Date.now()+Math.random(),date:todayStr(),marketer,item,qty,price,total,share,customer,wilaya,baladiya});
+  save();
+  document.getElementById("orderItem").value="";
+  document.getElementById("orderCustomer").value="";
+  document.getElementById("orderShare").value="0";
+  updateOrderPreview();
+  toast(t("okOrderAdded"));
+  renderOrders();
+}
+
+/* ═══ تقرير المسوقة ═══ */
+function buildMarketerReportHTML(name, month){
+  const list=orders.filter(o=>o.marketer===name && (o.date||"").startsWith(month));
+  const totalValue=list.reduce((s,o)=>s+Number(o.total||0),0);
+  const totalShare=list.reduce((s,o)=>s+Number(o.share||0),0);
+  const totalQty=list.reduce((s,o)=>s+Number(o.qty||0),0);
+  const rows=list.length ? list.map(o=>`
+    <tr>
+      <td style="border:1px solid #d8cfbe;padding:6px;font-size:11px">${fmtDate(o.date)}</td>
+      <td style="border:1px solid #d8cfbe;padding:6px;font-size:11px">${esc(o.item)}</td>
+      <td style="border:1px solid #d8cfbe;padding:6px;font-size:11px">${o.qty}</td>
+      <td style="border:1px solid #d8cfbe;padding:6px;font-size:11px">${fmtNum(o.price)}</td>
+      <td style="border:1px solid #d8cfbe;padding:6px;font-size:11px">${fmtNum(o.total)}</td>
+      <td style="border:1px solid #d8cfbe;padding:6px;font-size:11px">${fmtNum(o.share)}</td>
+      <td style="border:1px solid #d8cfbe;padding:6px;font-size:11px">${esc(o.customer||"—")}</td>
+      <td style="border:1px solid #d8cfbe;padding:6px;font-size:11px">${esc(o.wilaya||"—")}</td>
+      <td style="border:1px solid #d8cfbe;padding:6px;font-size:11px">${esc(o.baladiya||"—")}</td>
+    </tr>`).join("") : `<tr><td colspan="9" style="padding:20px;color:#999;text-align:center">—</td></tr>`;
+  return `<div style="font-family:-apple-system,Arial;direction:${currentLang==='ar'?'rtl':'ltr'};background:#fff;padding:20px;color:#1f1f1f">
+    <div style="text-align:center;padding-bottom:14px;border-bottom:3px solid #c9a86a;margin-bottom:20px">
+      <h1 style="color:#3d2c1e;font-family:Georgia;margin:0 0 6px;font-size:22px;letter-spacing:2px">Salon de Lux Chez Kadri</h1>
+      <p style="color:#8a6d3b;margin:0;font-size:11px;letter-spacing:3px">— ${t("marketer")} —</p>
+    </div>
+    <div style="background:#f5f0e6;padding:14px 18px;border-radius:10px;margin-bottom:20px;border-${currentLang==='ar'?'right':'left'}:5px solid #c9a86a">
+      <p style="margin:6px 0;font-size:13px"><strong>${t("marketer")}:</strong> ${esc(name)}</p>
+      <p style="margin:6px 0;font-size:13px"><strong>${t("month")}:</strong> ${month}</p>
+      <p style="margin:6px 0;font-size:13px"><strong>${t("order")}:</strong> ${list.length}</p>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:11px;margin-bottom:20px">
+      <thead><tr style="background:#3d2c1e;color:#f5e6c8">
+        <th style="border:1px solid #d8cfbe;padding:6px">${t("day")}</th>
+        <th style="border:1px solid #d8cfbe;padding:6px">${t("order")}</th>
+        <th style="border:1px solid #d8cfbe;padding:6px">${t("quantity")}</th>
+        <th style="border:1px solid #d8cfbe;padding:6px">${t("unitPrice")}</th>
+        <th style="border:1px solid #d8cfbe;padding:6px">${t("total")}</th>
+        <th style="border:1px solid #d8cfbe;padding:6px">${t("share")}</th>
+        <th style="border:1px solid #d8cfbe;padding:6px">${t("customer")}</th>
+        <th style="border:1px solid #d8cfbe;padding:6px">${t("wilaya")}</th>
+        <th style="border:1px solid #d8cfbe;padding:6px">${t("baladiya")}</th>
+      </tr></thead><tbody>${rows}</tbody>
+    </table>
+    <div style="background:#3d2c1e;color:#f5e6c8;padding:18px;border-radius:10px;text-align:center;border:2px solid #c9a86a">
+      <div style="font-size:12px;opacity:.85;margin-bottom:6px">${t("share")}</div>
+      <div style="font-size:22px;font-weight:bold;color:#d9ba82">${fmtNum(totalShare)} ${t("cur")}</div>
+    </div>
+  </div>`;
+}
+function openMarketerPreview(name){
+  const month=document.getElementById("orderMonth")?.value||currentMonth();
+  document.getElementById("previewContainer").innerHTML=buildMarketerReportHTML(name,month);
+  showPage('preview');
+}
+async function shareMarketerWhatsApp(name){
+  const month=document.getElementById("orderMonth")?.value||currentMonth();
+  const m=marketers.find(x=>x.name===name);
+  const phone=normalizePhone(m?(m.phone||''):'');
+  const list=orders.filter(o=>o.marketer===name && (o.date||"").startsWith(month));
+  const totalShare=list.reduce((s,o)=>s+Number(o.share||0),0);
+  const messageText=`📋 ${t("marketer")}: ${name}\n📅 ${month}\n📦 ${list.length}\n💰 ${fmtNum(totalShare)} ${t("cur")}`;
+  showLoading('...');
+  let pdfBlob=null;
+  try{ pdfBlob=await htmlToPdfBlob(buildMarketerReportHTML(name,month)); }
+  catch(e){ hideLoading(); alert(t("loadFail")+"\n"+(e.message||e)); return; }
+  hideLoading();
+  const filename=`تقرير-${name}-${month}.pdf`;
+  try{
+    if(pdfBlob && navigator.canShare && navigator.share){
+      const file=new File([pdfBlob],filename,{type:'application/pdf'});
+      if(navigator.canShare({files:[file]})){
+        await navigator.share({files:[file], title:`${name}`, text:messageText});
+        toast("✅"); return;
+      }
+    }
+  }catch(e){ if(e && e.name==='AbortError') return; }
+  if(pdfBlob){ downloadBlob(pdfBlob,filename); toast("📄"); }
+  if(phone){ window.open(`https://wa.me/${phone}?text=${encodeURIComponent(messageText)}`,'_blank'); }
+  else alert("⚠️");
+}
+async function downloadAllMarketerPDFs(){
+  if(!marketers.length){ alert("—"); return; }
+  if(typeof JSZip==='undefined'){ alert("JSZip ?"); return; }
+  const month=document.getElementById("orderMonth")?.value||currentMonth();
+  const zip=new JSZip();
+  const total=marketers.length;
+  showLoading('...');
+  try{
+    for(let i=0;i<total;i++){
+      const m=marketers[i];
+      showLoading(`${i+1}/${total}: ${m.name}`);
+      try{
+        const blob=await htmlToPdfBlob(buildMarketerReportHTML(m.name,month));
+        const safe=String(m.name).replace(/[\\/:*?"<>|]/g,'_');
+        zip.file(`تقرير-${safe}-${month}.pdf`,blob);
+      }catch(e){}
+    }
+    showLoading('ZIP...');
+    const zipBlob=await zip.generateAsync({type:'blob'});
+    downloadBlob(zipBlob, `تقارير-${month}.zip`);
+    toast("✅ ZIP");
+  }catch(e){ alert("⚠️ "+e.message); }
+  finally{ hideLoading(); }
+}
+function printAllMarketerReports(){
+  if(!marketers.length){ alert("—"); return; }
+  const month=document.getElementById("orderMonth")?.value||currentMonth();
+  const pages=marketers.map(m=>`<div style="page-break-after:always">${buildMarketerReportHTML(m.name,month)}</div>`).join('');
+  const w=window.open('', '_blank', 'width=900,height=700');
+  if(!w){ alert("⚠️"); return; }
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><style>*{box-sizing:border-box;font-family:Arial}body{margin:0;padding:20px;background:#fff}@media print{body{padding:8px}@page{margin:1.2cm}}</style></head><body>${pages}</body></html>`);
+  w.document.close();
+  w.onload=()=>setTimeout(()=>{ try{ w.focus(); w.print(); }catch(e){} }, 600);
+}
+function showMarketerWhatsAppModal(){
+  if(!marketers.length){ alert("—"); return; }
+  const modal=document.createElement('div');
+  modal.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10000;display:flex;align-items:center;justify-content:center;padding:16px';
+  const list=marketers.map(m=>`
+    <button data-name="${esc(m.name)}" style="display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;background:#fff;text-align:right;cursor:pointer;font-size:14px;border-bottom:1px solid #f0e8d6;color:#3d2c1e">
+      <span style="width:32px;height:32px;border-radius:50%;background:#c9a86a;color:#3d2c1e;display:flex;align-items:center;justify-content:center;font-weight:700">${esc((m.name||'?').slice(0,1))}</span>
+      <span style="flex:1">${esc(m.name)}</span>
+      ${m.phone?'<span style="font-size:11px;color:#16a34a">📱</span>':'<span style="font-size:11px;color:#999">—</span>'}
+    </button>`).join('');
+  modal.innerHTML=`<div style="background:#fff;border-radius:14px;max-width:420px;width:100%;max-height:80vh;overflow:hidden;display:flex;flex-direction:column">
+    <div style="padding:14px;background:#3d2c1e;color:#f5e6c8;display:flex;justify-content:space-between;align-items:center">
+      <strong>📱</strong>
+      <button id="waModalClose" style="background:transparent;border:0;color:#f5e6c8;font-size:22px;padding:0 8px">×</button>
+    </div>
+    <div style="overflow-y:auto;flex:1">${list}</div></div>`;
+  modal.addEventListener('click', e=>{
+    if(e.target===modal) modal.remove();
+    const btn=e.target.closest('button[data-name]');
+    if(btn){ const n=btn.getAttribute('data-name'); modal.remove(); shareMarketerWhatsApp(n); }
+  });
+  modal.querySelector('#waModalClose').onclick=()=>modal.remove();
+  document.body.appendChild(modal);
+}
+
+/* ═══ الطلبيات ═══ */
+function renderOrders(){
+  const month=document.getElementById("orderMonth").value||currentMonth();
+  document.getElementById("orderMonth").value=month;
+  const list=orders.filter(o=>(o.date||"").startsWith(month));
+  let totalValue=0, totalShare=0, totalQty=0;
+  document.getElementById("ordersList").innerHTML = list.length
+    ? list.map(o=>{
+        totalValue+=Number(o.total||0); totalShare+=Number(o.share||0); totalQty+=Number(o.qty||0);
+        return `<tr>
+          <td>${fmtDate(o.date)}</td><td>${esc(o.marketer)}</td><td>${esc(o.item)}</td>
+          <td>${o.qty}</td><td>${fmtNum(o.price)}</td><td>${fmtNum(o.total)}</td>
+          <td>${fmtNum(o.share)}</td>
+          <td>${esc(o.customer||"—")}</td><td>${esc(o.wilaya||"—")}</td>
+          <td>${esc(o.baladiya||"—")}</td>
+          <td><button class="pill delete" onclick="deleteOrder('${o.id}')">🗑</button></td>
+        </tr>`;
+      }).join("")
+    : `<tr><td colspan="11">${t("noOrders")}</td></tr>`;
+  document.getElementById("ordersTotals").innerHTML = list.length
+    ? `<tr class="total"><td colspan="3">${t("total")}</td><td>${totalQty}</td><td>—</td>
+       <td>${fmtNum(totalValue)}</td><td>${fmtNum(totalShare)}</td><td colspan="4">—</td></tr>` : "";
+}
+function deleteOrder(id){
+  if(!confirm(t("confirmDeleteOrder"))) return;
+  orders=orders.filter(o=>String(o.id)!==String(id));
+  save(); renderOrders();
+}
+function exportOrdersExcel(){
+  const month=document.getElementById("orderMonth").value||currentMonth();
+  const list=orders.filter(o=>(o.date||"").startsWith(month));
+  if(!list.length){ alert(t("noOrders")); return; }
+  let csv="التاريخ,المسوقة,الطلبية,الكمية,سعر الوحدة,المجموع,نصيب المسوقة,الزبون,الولاية,البلدية\n";
+  list.forEach(o=>{
+    csv += `"${o.date}","${o.marketer}","${(o.item||"").replace(/"/g,'""')}",${o.qty},${o.price},${o.total},${o.share},"${(o.customer||"").replace(/"/g,'""')}","${(o.wilaya||"")}","${(o.baladiya||"")}"\n`;
+  });
+  const blob=new Blob(["\ufeff"+csv],{type:'text/csv;charset=utf-8'});
+  downloadBlob(blob, `طلبيات-${month}.csv`);
+  toast("✅ CSV");
+}
+async function exportOrdersPDF(){
+  const month=document.getElementById("orderMonth").value||currentMonth();
+  const list=orders.filter(o=>(o.date||"").startsWith(month));
+  if(!list.length){ alert(t("noOrders")); return; }
+  const totalValue=list.reduce((s,o)=>s+Number(o.total||0),0);
+  const totalShare=list.reduce((s,o)=>s+Number(o.share||0),0);
+  const rows=list.map(o=>`<tr>
+    <td style="border:1px solid #d8cfbe;padding:6px;font-size:10px">${fmtDate(o.date)}</td>
+    <td style="border:1px solid #d8cfbe;padding:6px;font-size:10px">${esc(o.marketer)}</td>
+    <td style="border:1px solid #d8cfbe;padding:6px;font-size:10px">${esc(o.item)}</td>
+    <td style="border:1px solid #d8cfbe;padding:6px;font-size:10px">${o.qty}</td>
+    <td style="border:1px solid #d8cfbe;padding:6px;font-size:10px">${fmtNum(o.price)}</td>
+    <td style="border:1px solid #d8cfbe;padding:6px;font-size:10px">${fmtNum(o.total)}</td>
+    <td style="border:1px solid #d8cfbe;padding:6px;font-size:10px">${fmtNum(o.share)}</td>
+    <td style="border:1px solid #d8cfbe;padding:6px;font-size:10px">${esc(o.customer||"—")}</td>
+    <td style="border:1px solid #d8cfbe;padding:6px;font-size:10px">${esc(o.wilaya||"—")}</td>
+    <td style="border:1px solid #d8cfbe;padding:6px;font-size:10px">${esc(o.baladiya||"—")}</td>
+  </tr>`).join("");
+  const html=`<div style="font-family:Arial;direction:${currentLang==='ar'?'rtl':'ltr'};padding:20px">
+    <div style="text-align:center;border-bottom:3px solid #c9a86a;padding-bottom:14px;margin-bottom:20px">
+      <h1 style="color:#3d2c1e;font-family:Georgia;margin:0 0 4px;font-size:20px">Salon de Lux Chez Kadri</h1>
+      <p style="color:#8a6d3b;margin:0;font-size:11px">— ${month} —</p>
+    </div>
+    <table style="width:100%;border-collapse:collapse">
+      <thead><tr style="background:#3d2c1e;color:#f5e6c8">
+        <th style="padding:6px;font-size:10px">${t("day")}</th><th style="padding:6px;font-size:10px">${t("marketer")}</th>
+        <th style="padding:6px;font-size:10px">${t("order")}</th><th style="padding:6px;font-size:10px">${t("quantity")}</th>
+        <th style="padding:6px;font-size:10px">${t("unitPrice")}</th><th style="padding:6px;font-size:10px">${t("total")}</th>
+        <th style="padding:6px;font-size:10px">${t("share")}</th><th style="padding:6px;font-size:10px">${t("customer")}</th>
+        <th style="padding:6px;font-size:10px">${t("wilaya")}</th><th style="padding:6px;font-size:10px">${t("baladiya")}</th>
+      </tr></thead><tbody>${rows}</tbody>
+    </table>
+    <div style="margin-top:16px;display:flex;gap:14px;font-size:13px">
+      <div style="background:#f5f0e6;padding:10px 14px;border-radius:8px"><b>${t("total")}:</b> ${fmtNum(totalValue)} ${t("cur")}</div>
+      <div style="background:#f5f0e6;padding:10px 14px;border-radius:8px"><b>${t("share")}:</b> ${fmtNum(totalShare)} ${t("cur")}</div>
+    </div>
+  </div>`;
+  showLoading('...');
+  try{
+    const blob=await htmlToPdfBlob(html);
+    downloadBlob(blob, `طلبيات-${month}.pdf`);
+    toast("✅ PDF");
+  }catch(e){ alert(t("loadFail")+"\n"+(e.message||e)); }
+  finally{ hideLoading(); }
+}
+
+/* ═══ الورشة ═══ */
+function renderWorkshop(){
+  const cur=currentMonth();
+  document.getElementById("wsTotalOrders").textContent=orders.length;
+  document.getElementById("wsMonthOrders").textContent=orders.filter(o=>(o.date||"").startsWith(cur)).length;
+  document.getElementById("wsTotalQty").textContent=orders.reduce((s,o)=>s+Number(o.qty||0),0);
+  document.getElementById("wsTotalValue").textContent=fmtNum(orders.reduce((s,o)=>s+Number(o.total||0),0));
+  const byMonth={};
+  orders.forEach(o=>{
+    const m=(o.date||"").slice(0,7); if(!m) return;
+    if(!byMonth[m]) byMonth[m]={count:0,qty:0,value:0};
+    byMonth[m].count++; byMonth[m].qty+=Number(o.qty||0); byMonth[m].value+=Number(o.total||0);
+  });
+  const monthKeys=Object.keys(byMonth).sort().reverse();
+  document.getElementById("wsByMonth").innerHTML = monthKeys.length
+    ? monthKeys.map(m=>`<tr><td>${m}</td><td>${byMonth[m].count}</td><td>${byMonth[m].qty}</td><td>${fmtNum(byMonth[m].value)}</td></tr>`).join("")
+    : `<tr><td colspan="4">—</td></tr>`;
+  const byMarketer={};
+  orders.forEach(o=>{
+    const k=o.marketer||"—";
+    if(!byMarketer[k]) byMarketer[k]={count:0,qty:0,value:0};
+    byMarketer[k].count++; byMarketer[k].qty+=Number(o.qty||0); byMarketer[k].value+=Number(o.total||0);
+  });
+  const mKeys=Object.keys(byMarketer).sort((a,b)=>byMarketer[b].value-byMarketer[a].value);
+  document.getElementById("wsByMarketer").innerHTML = mKeys.length
+    ? mKeys.map(k=>`<tr><td>${esc(k)}</td><td>${byMarketer[k].count}</td><td>${byMarketer[k].qty}</td><td>${fmtNum(byMarketer[k].value)}</td></tr>`).join("")
+    : `<tr><td colspan="4">—</td></tr>`;
+}
+
+/* ═══ renderAll ═══ */
+function renderAll(){
+  renderWorkersPage();
+  renderPayslipsPage();
+  renderMarketers();
+  fillMarketerSelect();
+  fillWilayaSelect();
+  fillBaladiyas();
+  updateOrderPreview();
+  renderOrders();
+  renderWorkshop();
+  renderUserChip();
+}
+
+/* ═══ التهيئة ═══ */
+(function init(){
+  const m=currentMonth();
+  const att=document.getElementById("attMonth"); if(att) att.value=m;
+  const ps=document.getElementById("payslipMonth"); if(ps) ps.value=m;
+  const om=document.getElementById("orderMonth"); if(om) om.value=m;
+  const d=document.getElementById("attDate"); if(d) d.value=todayStr();
+  applyBg();
+  applyLang();
+  if(!currentUser && !localStorage.getItem("loginSkipped") && !localStorage.getItem("visited")){
+    localStorage.setItem("visited","1");
+    setTimeout(showLoginOverlay, 300);
+  }
+  setInterval(()=>{ renderWorkshop(); }, 60000);
+})();
+</script>
+</body>
+</html>
